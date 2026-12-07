@@ -225,7 +225,7 @@ def header():
     return '''<header class="top"><div class="wrap">
   <a class="home" href="../"><img src="../img/wc-logo-amber.png" alt="Wildly Calm home" width="519" height="163"></a>
   <nav aria-label="Site"><a href="../#proof">All retreats</a><a href="../#how">How it works</a><a href="../blog/">Blog</a></nav>
-  <a class="btn" href="../#register">Tickets</a>
+  <a class="btn" href="../#register">Register</a>
 </div></header>'''
 
 def nextup():
@@ -233,9 +233,9 @@ def nextup():
   <img class="bg" src="../img/river-bunya-wide.jpg" alt="" width="2000" height="1333" loading="lazy">
   <div class="wrap">
     <p class="on-photo">Next retreat</p>
-    <h2>Barrington River Men's Retreat</h2>
-    <p class="on-photo"><span class="seg">Canoe | Connect | Express</span> <span class="seg">· December 4th - 6th</span></p>
-    <a class="btn" href="barrington-river.html">See the details</a>
+    <h2>Dates coming soon</h2>
+    <p class="on-photo"><span class="seg">Hike | Connect | Express</span></p>
+    <a class="btn" href="../#register">Register interest</a>
   </div>
 </section>'''
 
@@ -356,7 +356,7 @@ def barrington():
   <img class="bg" src="../img/river-bunya-wide.jpg" alt="" width="2000" height="1333" fetchpriority="high">
   {header()}
   <div class="wrap">
-    <p class="on-photo">Next retreat · Canoe | Connect | Express</p>
+    <p class="on-photo">December 2026 · Canoe | Connect | Express</p>
     <h1>Barrington River</h1>
     <p class="hook">Three days canoeing the Barrington River. Friday 4 to Sunday 6 December 2026.</p>
   </div>
@@ -380,7 +380,7 @@ def barrington():
     </div>
   </div>
   ''' + (f'<aside class="did"><h3>Tickets</h3><p>Tickets are on sale now on Humanitix.</p><a class="btn" href="{e(tickets)}" rel="noopener" style="justify-self:start">Get tickets</a></aside>' if tickets else
-         '<aside class="did"><h3>Tickets</h3><p>Tickets and the price are on the way. Head to the booking section for the latest.</p><a class="btn" href="../#register" style="justify-self:start">Book or register</a></aside>') + '''
+         '<aside class="did"><h3>The next one</h3><p>These dates have passed. The next retreat\'s dates aren\'t set yet: register your interest and we\'ll send them as soon as they are.</p><a class="btn" href="../#register" style="justify-self:start">Register interest</a></aside>') + '''
 </div></section>''')
     cards = ''.join(f'<a class="other" href="{o["slug"]}.html"><div class="print"><figure class="{torn(i)}"><img src="../img/{o["photos"][0][0]}" alt="" loading="lazy"></figure></div><b>{e(o["name"])}</b><span>{e(o["when"])}</span></a>' for i, o in enumerate(RETREATS[:3]))
     out.append(f'''<section class="gallery"><div class="wrap"><p class="eyebrow">Before this one</p><h2>Past retreats</h2><div class="others">{cards}</div><p class="more-link" style="margin-top:18px"><a href="the-snowies.html">And the Snowies, September 2026</a></p></div></section>''')

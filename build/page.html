@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wildly Calm · Men's Outdoor Retreats, Sydney NSW</title>
-<meta name="description" content="Small outdoor retreats for men in their 20s and 30s, from Sydney. Something hard together, then honest talk. Next: canoeing the Barrington River, 4 to 6 Dec.">
+<meta name="description" content="Small outdoor retreats for men in their 20s and 30s, from Sydney. Something hard together, then honest talk.">
 <meta property="og:site_name" content="Wildly Calm">
 <meta property="og:title" content="Wildly Calm · Men's Outdoor Retreats, Sydney NSW">
-<meta property="og:description" content="Nurture the man. Strengthen the boy. Small outdoor men's retreats. Next: canoeing the Barrington River, 4 to 6 December.">
+<meta property="og:description" content="Nurture the man. Strengthen the boy. Small outdoor men's retreats.">
 <meta property="og:image" content="https://wildlycalm.org/img/hero-beach-croajingalong.jpg">
 <meta property="og:image:width" content="2200">
 <meta property="og:image:height" content="1467">
@@ -175,7 +175,7 @@
 .alt code{font-family:var(--type);user-select:all;overflow-wrap:anywhere}
 
 /* floating tickets bar */
-.float{position:fixed;right:clamp(12px,2vw,24px);bottom:calc(clamp(12px,2vw,24px) + env(safe-area-inset-bottom,0px));z-index:30;width:min(390px,calc(100vw - 24px));transition:opacity .3s,transform .3s}
+.float{position:fixed;right:clamp(12px,2vw,24px);bottom:calc(clamp(12px,2vw,24px) + env(safe-area-inset-bottom,0px));z-index:30;width:auto;max-width:calc(100vw - 24px);transition:opacity .3s,transform .3s}
 .float.away{opacity:0;transform:translateY(16px);pointer-events:none}
 .float-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);background:var(--ink);color:var(--cream);padding:10px 10px 10px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
 .float-bar .t{display:grid;line-height:1.25;min-width:0}
@@ -209,7 +209,7 @@ footer{display:grid;gap:var(--s-5);padding-bottom:calc(var(--s-8) + 72px)}
   .itin > .bg{object-position:88% 60%}
   .notes{grid-template-columns:minmax(0,1fr)}
   .note.lead{grid-column:auto}
-  .float{left:0;right:0;bottom:0;width:100%}
+  .float{left:0;right:0;bottom:0;width:100%;max-width:none}
   .float-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   .reel-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-2)}
   .reel{scroll-snap-align:start}
@@ -246,8 +246,8 @@ footer{display:grid;gap:var(--s-5);padding-bottom:calc(var(--s-8) + 72px)}
     <h1>Nurture the man. <em>Strengthen the boy.</em></h1>
     <p class="sub">Small outdoor retreats for men in their twenties and thirties. Three days somewhere wild, something hard to do together, and the honest conversations that don't happen at the pub.</p>
     <div class="hero-next">
-      <p class="on-photo">Next: Barrington River Men's Retreat<br>Canoe | Connect | Express<br>December 4th - 6th</p>
-      <div class="hero-ctas"><a class="btn" href="{{CTA_URL}}" rel="noopener">{{CTA_LABEL}}</a><a class="btn ghost" href="retreats/barrington-river.html">See the retreat</a></div>
+      <p class="on-photo">Next retreat: dates coming soon<br>Hike | Connect | Express</p>
+      <div class="hero-ctas"><a class="btn" href="{{CTA_URL}}" rel="noopener">{{CTA_LABEL}}</a><a class="btn ghost" href="#proof">Where we've been</a></div>
     </div>
   </div>
 </div>
@@ -375,12 +375,12 @@ document.querySelectorAll('.reel').forEach(function(f){
   <div class="wrap">
     <div>
       <img class="sym" src="img/wc-symbol-amber.png" alt="" width="574" height="216">
-      <h2>Barrington River Men's Retreat</h2>
-      <div class="on-photo"><span>Canoe | Connect | Express</span><span>December 4th - 6th</span></div>
+      <h2>The next retreat</h2>
+      <div class="on-photo"><span>Hike | Connect | Express</span></div>
       <dl class="details">
-        <dt>When</dt><dd>Friday 4 to Sunday 6 December 2026</dd>
-        <dt>Where</dt><dd>Barrington River, NSW</dd>
-        <dt>What</dt><dd>Three days canoeing the river, camping, fire and circle</dd>
+        <dt>When</dt><dd>Dates coming soon</dd>
+        <dt>Where</dt><dd>Somewhere wild, announced with the dates</dd>
+        <dt>What</dt><dd>Three days outdoors: something hard together, camping, fire and the circle</dd>
         <dt>Who</dt><dd>Men in their twenties and thirties. Small group, on purpose.</dd>
       </dl>
       <div class="faq">
@@ -413,7 +413,7 @@ document.querySelectorAll('.reel').forEach(function(f){
 
 <div class="float" id="float">
   <div class="float-bar">
-    <div class="t"><b>Barrington River · 4 to 6 Dec</b><span>Canoe | Connect | Express</span></div>
+    <div class="t"><b>Next retreat · dates soon</b><span>Hike | Connect | Express</span></div>
     <a class="btn" href="{{CTA_URL}}" rel="noopener">{{CTA_SHORT}}</a>
   </div>
 </div>

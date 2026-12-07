@@ -59,7 +59,7 @@ def script(graph):
 def home_jsonld(tickets_url=''):
     site = {'@type': 'WebSite', '@id': SITE + '/#website', 'name': 'Wildly Calm', 'url': SITE + '/',
             'inLanguage': 'en-AU', 'publisher': {'@id': ORG_ID}}
-    return script([ORG, site, event(tickets_url)])
+    return script([ORG, site])  # no upcoming event until the next retreat has dates
 
 
 def breadcrumbs(name, path):
@@ -86,13 +86,12 @@ def llms(retreats, posts=()):
         "> the honest conversations that don't happen at the pub. It is a NSW not-for-profit",
         "> incorporated association run by three co-founders, Lockie Ranson, Kieran Maguire",
         "> and Sam Davis. Peers, not counsellors: it is not therapy.", '',
-        "- Next retreat: Barrington River Men's Retreat, canoeing the Barrington River, NSW,",
-        "  Friday 4 to Sunday 6 December 2026.",
+        "- Next retreat: dates not set yet. Register interest on Instagram @wildlycalmretreats.",
         '- Contact: Instagram @wildlycalmretreats or wildlycalmretreats@gmail.com.',
         '- Need to talk to someone now: Lifeline 13 11 14, MensLine Australia 1300 78 99 78, emergency 000.', '',
         '## Pages', '',
-        f'- [Wildly Calm]({SITE}/): what a weekend looks like, past retreats, the guiding principles and the next retreat.',
-        f"- [Barrington River Men's Retreat]({SITE}/retreats/barrington-river.html): the next retreat, 4 to 6 December 2026.",
+        f'- [Wildly Calm]({SITE}/): what a weekend looks like, past retreats, the guiding principles and how to register for the next retreat.',
+        f"- [Barrington River Men's Retreat]({SITE}/retreats/barrington-river.html): canoeing the Barrington River, 4 to 6 December 2026.",
     ]
     for r in retreats:
         lines.append(f"- [{r['name']}, {r['when']}]({SITE}/retreats/{r['slug']}.html): {r['seo_desc']}")

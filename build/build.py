@@ -8,7 +8,7 @@ cta={'CTA_URL': t or 'https://www.instagram.com/wildlycalmretreats/',
      'CTA_LABEL': 'Get tickets' if t else 'Register interest',
      'CTA_SHORT': 'Tickets' if t else 'Register',
      'CTA_TITLE': 'Tickets' if t else 'Register your interest',
-     'CTA_NOTE': 'Tickets are on Humanitix.' if t else "Tickets go on sale soon. Message us on Instagram and we'll send you the plan, the price and the ticket link as soon as it's live."}
+     'CTA_NOTE': 'Tickets are on Humanitix.' if t else "The next dates aren't set yet. Message us on Instagram and we'll send you the dates, the price and the ticket link as soon as they're live."}
 for k,v in cta.items(): s=s.replace('{{'+k+'}}',v)
 sys.path.insert(0, here)
 from seo import home_jsonld
