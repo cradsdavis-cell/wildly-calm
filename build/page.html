@@ -21,433 +21,911 @@
 {{JSONLD}}
 <link rel="icon" href="img/wc-symbol-05.png">
 <link rel="apple-touch-icon" href="img/wc-symbol-05.png">
-<link rel="preload" as="image" href="img/hero-beach-croajingalong-1200.jpg" imagesrcset="img/hero-beach-croajingalong-1200.jpg 1200w, img/hero-beach-croajingalong.jpg 2200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Gaegu:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Gaegu:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<link rel="preload" as="image" href="assets/sheet/sheet-wide.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="assets/sheet/sheet-tall.webp" media="(max-width: 860px)">
+<link rel="stylesheet" href="scrollcraft.css">
 <style>
-/*BASE*/
-/* Home: the Instagram grid as a page, told in order: problem, how, proof, book.
-   Full-bleed film photos carry the amber logo and handwritten lines; sand bands hold the
-   words; olive holds the principles; memories sit as torn white prints with typewriter
-   captions. A floating tickets bar follows the reader. */
-
-/* full-bleed photo panels */
-.photo{position:relative;color:var(--cream);isolation:isolate;background:var(--ink)}
-.photo > .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(18,18,14,.68) 0%,rgba(18,18,14,.34) 52%,rgba(18,18,14,.1) 100%)}
-
-/* header: menu only, the logo lives in the hero */
-.top .wrap{justify-content:flex-end}
-
-/* hero: logo, the problem, and the next retreat at a glance */
-.hero{min-height:clamp(640px,94vh,900px);display:grid;align-items:end}
-.hero > .bg{object-position:50% 85%}
-.hero::before{background:linear-gradient(180deg,rgba(18,18,14,.62) 0%,rgba(18,18,14,.3) 16%,rgba(18,18,14,.25) 30%,rgba(18,18,14,.5) 60%,rgba(18,18,14,.85) 100%)}
-.hero > .wrap{width:100%;display:grid;gap:var(--s-4);padding-block:clamp(96px,10vw,120px) clamp(32px,4vw,48px)}
-.lockup{display:grid;justify-items:start}
-.lockup .sym{width:clamp(58px,6.4vw,84px);margin-left:clamp(44px,6vw,86px);margin-bottom:var(--s-1)}
-.lockup .word{width:clamp(220px,28vw,360px);margin-top:-2px}
-.hero h1{font-weight:500;font-size:var(--fs-h1-home);line-height:1.12;letter-spacing:.08em;text-transform:uppercase;max-width:22ch;margin-top:var(--s-3)}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.hero .sub{max-width:54ch;font-size:var(--fs-lead);opacity:.95}
-.hero-next{display:grid;gap:var(--s-4);margin-top:var(--s-1)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s-3)}
-
-/* problem, on sand with the guide's contour lines */
-.problem{position:relative;overflow:hidden}
-.topo{position:absolute;right:-12vw;top:-40px;width:min(720px,80vw);height:auto;aspect-ratio:1;z-index:0;pointer-events:none;opacity:.6}
-.problem .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,64px);align-items:center}
-.pains{list-style:none;margin:var(--s-6) 0 0;padding:0;display:grid;gap:var(--s-5)}
-.pains li{display:grid;gap:var(--s-1);padding-left:var(--s-4);border-left:3px solid var(--olive)}
-.pains q{font-family:var(--hand);font-weight:700;font-size:var(--fs-hand-lg);line-height:1.1;quotes:"\201C" "\201D"}
-.pains p{color:var(--olive-text);max-width:48ch}
-.answer{margin-top:var(--s-6);font-weight:600;font-size:var(--fs-lead);max-width:44ch}
-.answer span{background:linear-gradient(transparent 60%,rgba(247,173,25,.45) 60%)}
-
-/* prints: white torn-edge photos with typewriter captions */
-.print img{aspect-ratio:var(--ar,3/2);object-fit:cover}
 /*TORN*/
+</style>
+<style>
+  :root {
+    --sc-canvas: #D7D2C6; --sc-surface: #E9E3D5;
+    --sc-ink: #1E1A15;    --sc-ink-soft: #4C443A;
+    --sc-accent: #8E4C2C; --sc-accent-ink: #F6F0E3;
+    --sc-font-display: "Montserrat", system-ui, sans-serif;
+    --sc-font-text: "Montserrat", system-ui, sans-serif;
+    --sc-font-mono: "Courier Prime", ui-monospace, monospace;
+    --hand: "Gaegu", "Comic Neue", cursive;
+    --sand: #D7D2C6; --paper: #EEE8DA; --olive: #5E604A; --olive-dk: #2C2E24;
+    --rust: #A65E39; --amber: #F7AD19; --cream: #F3ECDD; --night: #120E0B;
+    --sc-shadow-color: 30 30% 10%;
+  }
+  html { background: var(--sand); }
+  body { font-family: var(--sc-font-text); color: var(--sc-ink); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: fixed; left: 1rem; top: -4rem; z-index: 90; background: var(--paper); color: var(--sc-ink); padding: .6rem 1rem; border-radius: 6px; }
+  .skip:focus { top: 1rem; }
+  .dark { --sc-canvas: #15110D; --sc-ink: var(--cream); --sc-ink-soft: #CFC4B1; --sc-accent: var(--amber); --sc-accent-ink: #1E1A15; color: var(--sc-ink); }
+  .hand { font-family: var(--hand); font-weight: 700; line-height: 1.02; }
+  .cap { font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); letter-spacing: .06em; text-transform: uppercase; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap;
+    background: var(--sc-accent); color: var(--sc-accent-ink); font-weight: 600; font-size: var(--sc-t-sm);
+    letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
+    padding: .9rem 1.4rem; border-radius: 4px; box-shadow: var(--sc-e1);
+    transition: transform 140ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { background: color-mix(in oklab, var(--sc-accent) 86%, black); } }
+  .btn:active { transform: translateY(1px) scale(.98); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #1E1A15; outline-offset: 3px; box-shadow: 0 0 0 5px var(--amber); }
 
-/* how it works: the itinerary post */
-.itin{min-height:clamp(600px,86vh,820px);display:grid;align-items:center}
-.itin > .bg{object-position:50% 60%}
-.itin::before{background:linear-gradient(90deg,rgba(16,16,12,.84) 0%,rgba(16,16,12,.78) 46%,rgba(16,16,12,.42) 72%,rgba(16,16,12,.2) 100%)}
-.itin > .wrap{width:100%;display:grid;gap:var(--s-5);padding-block:clamp(64px,8vw,96px)}
-.itin .mark{position:absolute;top:28px;right:var(--gutter);width:120px}
-.itin h2{color:var(--cream);max-width:20ch}
-.steps{list-style:none;margin:var(--s-2) 0 0;padding:0;display:grid;gap:var(--s-4);max-width:620px}
-.steps li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--s-5);align-items:center}
-/* step thumbnails are too small for a tear: a plain white mat */
-.steps .print figure{padding:5px;clip-path:none}
-.steps .n{font-family:var(--hand);font-weight:700;font-size:var(--fs-hand);color:var(--amber);display:block;line-height:1}
-.steps b{font-weight:600;letter-spacing:.04em}
-.steps .d{display:block;opacity:.9}
+  /* the print: a white-bordered photograph */
+  .print { margin: 0; position: relative; background: #F5F0E6; border: clamp(5px, .55vw, 10px) solid #F5F0E6;
+    border-bottom-width: clamp(22px, 2.3vw, 38px); box-shadow: 0 2px 4px hsl(30 30% 10% / .22), 0 14px 30px -8px hsl(30 30% 10% / .45); }
+  .print img { display: block; width: 100%; height: auto; }
+  .print figcaption { position: absolute; left: .2rem; right: .2rem; bottom: calc(-1 * clamp(22px, 2.3vw, 38px)); height: clamp(22px, 2.3vw, 38px);
+    display: flex; align-items: center; font-family: var(--hand); font-weight: 700; font-size: clamp(.8rem, 1.05vw, 1.15rem); color: #3A332B; white-space: nowrap; overflow: hidden; }
+  .tape::before { content: ""; position: absolute; top: -12px; left: 38%; width: 30%; height: 22px; background: hsl(42 40% 88% / .78); transform: rotate(-4deg); box-shadow: 0 1px 2px hsl(30 30% 10% / .15); z-index: 2; }
 
-/* proof: one memory board + quotes */
-.proof .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:end}
-.board{position:relative;isolation:isolate;margin-top:clamp(32px,4vw,48px);padding:clamp(32px,4vw,48px) clamp(16px,3vw,40px)}
-.board > .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.memories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:start}
-.mem{display:block;text-decoration:none;color:inherit;transition:transform .3s}
-.memories .mem:nth-child(odd){transform:translateY(14px) rotate(-1.2deg)}
-.memories .mem:nth-child(even){transform:translateY(-6px) rotate(1deg)}
-.memories .mem:hover,.memories .mem:focus-visible{transform:translateY(-10px) rotate(0deg)}
-.memories figcaption i{display:block;font-style:normal;color:var(--rust);margin-top:2px}
-.memories figcaption b{display:block;font-weight:700}
-.voices{margin-top:clamp(48px,6vw,72px)}
-.voices h3{font-family:var(--hand);font-weight:700;font-size:var(--fs-hand-lg);color:var(--rust);margin:0 0 clamp(16px,3vw,32px);line-height:1}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,32px);align-items:start}
-.note{filter:drop-shadow(0 12px 18px rgba(0,0,0,.22));transition:transform .3s}
-.note .card{padding:clamp(20px,2.6vw,32px)}
-.note .card blockquote{font-size:var(--fs-body)}
-.note.lead{grid-column:span 2}
-.note.lead .card blockquote{font-size:var(--fs-lead)}
-.notes .note:nth-child(3n+1){transform:rotate(-1.4deg) translateY(6px)}
-.notes .note:nth-child(3n+2){transform:rotate(1.1deg) translateY(-4px)}
-.notes .note:nth-child(3n){transform:rotate(-.6deg) translateY(12px)}
-.notes .note:hover{transform:rotate(0) translateY(-4px)}
+  /* ---------------------------------------------------- 1 · the sheet -- */
+  #top .sc-stage { background: radial-gradient(120% 90% at 48% 44%, #F7F2E6 0%, #E7E0D0 55%, #D2CBBB 100%); }
+  .lightbox { position: absolute; inset: -6%; background:
+      radial-gradient(60% 50% at 50% 46%, hsl(45 80% 97% / .9), transparent 70%),
+      repeating-linear-gradient(90deg, hsl(36 20% 60% / .06) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(0deg, hsl(36 20% 60% / .06) 0 1px, transparent 1px 64px); }
+  /* The sheet is one image drawn on a canvas the size of the stage. Zooming is a redraw of that canvas, never a
+     layer scaled 60x, so it cannot come back blank on the way up; and the title card has its own column, so every
+     frame can be seen at the top of the page. */
+  .sheet-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+  .hero-grid { position: absolute; inset: 0; z-index: 10; pointer-events: none; display: grid;
+    grid-template-columns: minmax(0, 1fr) min(25rem, 30vw); gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    padding: clamp(2.2rem, 6.5vh, 3.6rem) var(--sc-gutter); align-items: center; }
+  .sheet-slot { align-self: stretch; }
+  .pushin { position: absolute; left: 50%; top: 50%; margin: 0; opacity: 0; transform-origin: 0 0; will-change: transform, opacity; z-index: 4; pointer-events: none; }
+  .pushin img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .label-wrap { pointer-events: auto; }
+  .label { position: relative; background: var(--paper); padding: 1.6rem 1.7rem 1.5rem; box-shadow: 0 2px 4px hsl(30 30% 10% / .2), 0 22px 40px -14px hsl(30 30% 10% / .5); rotate: -1.2deg; }
+  .label img { width: 9.5rem; height: auto; display: block; margin-bottom: 1rem; }
+  .label h1 { margin: 0 0 .7rem; font-weight: 600; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.18; letter-spacing: .07em; text-transform: uppercase; text-wrap: balance; }
+  .label p { margin: 0 0 1.2rem; font-size: var(--sc-t-sm); line-height: 1.55; color: var(--sc-ink-soft); max-width: 36ch; }
+  .label .count { display: block; margin-top: 1.1rem; font-family: var(--hand); font-weight: 700; color: var(--rust); font-size: 1.1rem; rotate: -1deg; }
+  .loupe { position: absolute; left: 0; top: 0; width: 168px; height: 168px; border-radius: 50%; z-index: 8; pointer-events: none; opacity: 0;
+    background-color: #1C1713; background-repeat: no-repeat;
+    box-shadow: 0 0 0 7px #2A2420, 0 0 0 9px #6E6257, 0 18px 30px -6px hsl(30 30% 10% / .55), inset 0 0 22px hsl(30 30% 5% / .55);
+    transition: opacity 160ms var(--sc-ease-out); will-change: transform; }
+  .loupe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(70% 55% at 32% 24%, hsl(0 0% 100% / .28), transparent 60%); }
+  .loupe.on { opacity: 1; }
+  #top .sc-copy--lead { bottom: clamp(7rem, 16vh, 10rem); max-width: min(42rem, 48vw); }
+  #top .sc-scrim { z-index: 5; }   /* above the push-in photo (z 4), under the loupe and label */
+  /* the tail copy runs to about half the width, so the scrim holds its density that far */
+  #top .tail-scrim { background: linear-gradient(90deg, color-mix(in oklab, var(--sc-canvas) 93%, transparent) 0%,
+    color-mix(in oklab, var(--sc-canvas) 86%, transparent) 42%, color-mix(in oklab, var(--sc-canvas) 54%, transparent) 62%, transparent 82%); }
+  .eyebrow { margin: 0 0 .7rem; font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-xl); color: var(--amber); }
+  .tail h2 { margin: 0 0 1rem; }
+  .tail .sc-body { margin: 0; max-width: 40ch; }
 
-/* principles: the IG post, as a panel */
-.principles{background:var(--olive);color:var(--cream)}
-.principles .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:start}
-.p-head{display:grid;gap:var(--s-1);justify-items:start}
-.p-head .sym{width:76px;margin-left:56px;margin-bottom:6px}
-.p-head .logo{width:min(230px,70vw)}
-.p-head h2{margin-top:var(--s-5)}
-.p-list{display:grid;gap:var(--s-6)}
-.p-list b{display:block;font-family:var(--hand);font-weight:700;font-size:var(--fs-hand);line-height:1.1;color:var(--cream);margin-bottom:var(--s-1)}
-.p-list b::before{content:"~ ";color:var(--amber)}
-.p-list p{max-width:56ch;opacity:.92}
+  /* ---------------------------------------------------- the method: four frames -- */
+  .method { padding: clamp(3.5rem, 11vh, 7rem) var(--sc-gutter) clamp(3.5rem, 10vh, 6.5rem); background: var(--sand); }
+  .method-in { max-width: 74rem; margin: 0 auto; }
+  .method-line { margin: 0 0 clamp(2rem, 6vh, 3.6rem); max-width: 22ch; font-weight: 600; font-size: var(--sc-t-2xl); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
+  .method-line em { font-style: normal; color: var(--sc-accent); }
+  .method-eye { margin: 0 0 .8rem; color: #7A3F22; }
+  .strip { list-style: none; margin: 0; padding: clamp(.9rem, 1.5vw, 1.4rem) clamp(.5rem, .9vw, .9rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.5rem, .9vw, .9rem);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 .55rem, #463C32 .55rem 1.25rem, transparent 1.25rem 1.8rem) 0 .28rem / 100% .38rem no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 .55rem, #463C32 .55rem 1.25rem, transparent 1.25rem 1.8rem) 0 calc(100% - .28rem) / 100% .38rem no-repeat,
+      #1C1713;
+    box-shadow: 0 2px 4px hsl(30 30% 10% / .22), 0 18px 30px -12px hsl(30 30% 10% / .45); rotate: -.5deg; }
+  .strip a { display: block; position: relative; color: inherit; text-decoration: none; overflow: hidden; }
+  .strip img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .5s var(--sc-ease-out); }
+  @media (hover: hover) and (pointer: fine) { .strip a:hover img { transform: scale(1.04); } }
+  #how { scroll-margin-top: 44vh; }   /* retreat pages link to ../#how: land with the headline above it */
+  .strip .n { position: absolute; left: .6rem; top: .45rem; font-family: var(--sc-font-display); font-weight: 700; font-size: var(--sc-t-xl); line-height: 1; color: var(--amber); text-shadow: 0 1px 2px hsl(30 30% 5% / .9), 0 0 12px hsl(30 30% 5% / .75); }
+  .steps { list-style: none; margin: clamp(.9rem, 2vh, 1.3rem) 0 0; padding: 0 clamp(.5rem, .9vw, .9rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.5rem, .9vw, .9rem); }
+  .steps li { font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-lg); line-height: 1.08; color: #3A332B; }
+  .steps span { display: block; margin-bottom: .3rem; font-family: var(--sc-font-mono); font-weight: 400; font-size: var(--sc-t-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--sc-accent); }
 
-/* who we are */
-.peers .wrap.reels{display:block;margin-top:clamp(32px,5vw,56px)}
-.reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
-.reel{margin:0}
-.reel .frame{position:relative}
-.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--ink)}
-/* one play mark in the brand's colours; the browser's own controls appear only once a reel plays */
-.reel .play{position:absolute;right:14px;bottom:14px;width:56px;height:56px;border:0;border-radius:50%;cursor:pointer;
-  background:var(--cream);box-shadow:0 8px 20px -6px rgba(0,0,0,.45);transition:background-color .2s,transform .2s}
-.reel .play::before{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent var(--olive)}
-.reel .play:hover{background:var(--amber);transform:scale(1.04)}
-.reel .play:active{transform:scale(.98)}
-.reel .play:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
-.reel .frame.playing .play{display:none}
-.reel figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-2);margin-top:var(--s-3)}
-.reel figcaption b{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:var(--fs-small)}
-.sides{display:flex;gap:0}
-.sides button{appearance:none;cursor:pointer;font:600 var(--fs-label)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 14px;border:1.5px solid var(--olive);background:transparent;color:var(--olive-text);transition:background-color .2s,color .2s}
-.sides button + button{margin-left:-1.5px}
-.sides button:hover{background:rgba(94,96,74,.14)}
-.sides button[aria-pressed="true"]{background:var(--olive);color:var(--cream)}
-.peers .wrap:not(.reels){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
-.founders{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin-top:var(--s-4)}
-.founders span{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:var(--fs-small);white-space:nowrap}
-.peers .wrap:not(.reels) > div > p{max-width:var(--measure)}
-.founders small{font-family:var(--hand);font-weight:700;font-size:var(--fs-hand);line-height:1;letter-spacing:0;text-transform:none;color:var(--olive-text);margin-left:6px}
+  /* a step's number, and the two dictionary entries the brand guide opens on */
+  .step { margin: 0 0 .5rem; font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .step b { font-family: var(--sc-font-display); font-weight: 700; font-size: var(--sc-t-xl); line-height: .8; letter-spacing: 0; color: var(--sc-accent); margin-right: .4rem; vertical-align: -.1em; }
+  .def { margin: 0 0 1.4rem; font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); line-height: 1.5; letter-spacing: .02em; color: var(--sc-ink-soft); max-width: 34ch; }
+  .def b { font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-xl); line-height: 1; letter-spacing: 0; color: var(--sc-ink); margin-right: .4rem; }
+  .def span { display: block; margin-top: .25rem; }
 
-/* next retreat: the paddlers in a photo strip, then the details on olive with an outlined ticket card */
-.next{padding-block:0;background:var(--olive)}
-.next > .bg{position:relative;display:block;height:auto;aspect-ratio:21/8;object-position:50% 86%}
-.next::before{display:none}
-.next > .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start;padding-block:var(--s-8) var(--section)}
-.next .sym{width:84px;margin-bottom:var(--s-3)}
-.next h2{color:var(--amber)}
-.next .on-photo{display:grid;gap:0;margin-top:var(--s-3);text-shadow:none;color:var(--cream)}
-/* two columns at 901px and up: the heading and facts on the left, the ticket card and the FAQ on the right,
-   placed by the grid so the reading order stays the same */
-@media (min-width:901px){
-  .next > .wrap{row-gap:0}
-  .next > .wrap > div:first-child{display:contents}
-  .next > .wrap > div:first-child > *{grid-column:1}
-  .next > .wrap > #register{grid-column:2;grid-row:1 / span 3;align-self:start}
-  .next > .wrap > div:first-child > .faq{grid-column:2;grid-row:4;margin-top:var(--s-6)}
-  .next > .wrap > div:first-child > .details{grid-row:4;align-self:start}
-}
-.faq p{opacity:.9}
+  /* ---------------------------------------------------- step 1 · something hard -- */
+  #hard .sc-stage { background: radial-gradient(90% 80% at 70% 50%, #5E604A, #44463A 70%, #3A3C31); }
+  .pp { position: absolute; }
+  .pp .print { width: 100%; }
+  .pp-snow { left: 35vw; top: 5vh; width: 13vw; } .pp-snow .print { rotate: 3deg; }
+  .pp-jump { right: 3.5vw; top: 16vh; width: 9vw; } .pp-jump .print { rotate: 4deg; }
+  .pp-grin { right: 3vw; bottom: 8vh; width: 13.5vw; } .pp-grin .print { rotate: -3deg; }
+  .pp-bash { left: 33.5vw; bottom: 7vh; width: 14.5vw; } .pp-bash .print { rotate: -2deg; }
+  .scrawl { position: absolute; left: 0; bottom: calc(100% + 1.1rem); width: 100%; margin: 0; font-family: var(--hand); font-weight: 700;
+    font-size: clamp(.95rem, .78rem + .55vw, 1.3rem); line-height: 1.1; color: var(--cream); rotate: -2deg; }
+  .scrawl span { display: block; margin-top: .4rem; font-family: var(--sc-font-mono); font-weight: 400; font-size: var(--sc-t-xs); letter-spacing: .05em; text-transform: uppercase; color: #D8CDB8; }
+  .wrong { position: absolute; right: 3vw; top: 50%; width: 13.5vw; margin: 0; translate: 0 -40%; rotate: 2.5deg; font-family: var(--hand); font-weight: 700;
+    font-size: clamp(1.05rem, .8rem + .75vw, 1.6rem); line-height: 1.06; color: var(--amber); }
+  .print--clip { position: absolute; right: 18.5vw; top: 50%; height: min(74svh, 41.4vw); aspect-ratio: 4 / 5; translate: 0 -50%; rotate: -1.4deg; z-index: 5; background: #222; }
+  @media (min-width: 861px) and (max-height: 690px) { .pp-jump { display: none; } .wrong { top: 30%; } }
+  .print--clip figcaption { z-index: 3; }
+  .hard-copy { left: var(--sc-gutter); top: 11vh; bottom: auto; max-width: 26vw; }
+  .hard-copy .sc-display { margin: 0 0 1rem; }
+  .hard-copy .sc-body { margin: 0; color: var(--sc-ink-soft); }
+  .phone-only { display: none; }
+  .rm-hint { display: none; margin-top: 1rem !important; font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); letter-spacing: .06em; text-transform: uppercase; color: #7A3F22 !important; }
 
-.form{background:var(--olive);color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(241,238,230,.45);padding:clamp(24px,3vw,32px);display:grid;gap:var(--s-3)}
-.form h3{font-weight:600;font-size:var(--fs-small);letter-spacing:.16em;text-transform:uppercase}
-.form .hint{font-size:var(--fs-small);opacity:.92}
-.form .btn{justify-self:start}
-.alt{font-size:var(--fs-small);opacity:.92}
-.alt code{font-family:var(--type);user-select:all;overflow-wrap:anywhere}
+  /* ---------------------------------------------------- step 2 · a safe space -- */
+  #camp .sc-stage { background:
+      radial-gradient(80% 60% at 30% 40%, #E4DECF, transparent 70%),
+      linear-gradient(#D7D2C6, #CFC9BB); }
+  .rail { height: 100%; align-items: center; gap: 4vw; padding-inline: var(--sc-gutter) 6vw; }
+  .rail > * { flex: none; }
+  .rail-lead { width: min(30rem, 34vw); }
+  .rail-lead h2 { margin: 0 0 1rem; }
+  .rail-lead .step { color: var(--sc-ink-soft); }
+  .rail-lead p { margin: 0; color: var(--sc-ink-soft); max-width: 34ch; }
+  .cluster { position: relative; height: 78svh; }
+  .cluster > div { position: absolute; }
+  #camp { --u: 1vw; }
+  .c1 { width: calc(58 * var(--u)); } .c2 { width: calc(50 * var(--u)); } .c3 { width: calc(52 * var(--u)); } .c4 { width: calc(64 * var(--u)); }
+  .note { position: absolute; background: var(--paper); padding: 1.3rem 1.4rem 1.4rem; box-shadow: 0 2px 4px hsl(30 30% 10% / .18), 0 16px 26px -12px hsl(30 30% 10% / .4); }
+  .note h3 { margin: 0 0 .45rem; font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-xl); line-height: 1; color: var(--rust); }
+  .note p { margin: 0; font-size: var(--sc-t-sm); line-height: 1.55; color: #3C352D; }
 
-/* floating tickets bar */
-.float{position:fixed;right:clamp(12px,2vw,24px);bottom:calc(clamp(12px,2vw,24px) + env(safe-area-inset-bottom,0px));z-index:30;width:auto;max-width:calc(100vw - 24px);transition:opacity .3s,transform .3s}
-.float.away{opacity:0;transform:translateY(16px);pointer-events:none}
-.float-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);background:var(--ink);color:var(--cream);padding:10px 10px 10px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
-.float-bar .t{display:grid;line-height:1.25;min-width:0}
-.float-bar .t b{font-weight:600;font-size:var(--fs-small);letter-spacing:.04em;white-space:nowrap}
-.float-bar .t span{font-family:var(--hand);font-weight:700;color:var(--amber);font-size:var(--fs-hand);line-height:1.1;white-space:nowrap}
+  /* ---------------------------------------------------- the flip: dusk -- */
+  .dusk { position: relative; height: 100svh; overflow: hidden; }
+  .dusk-fig { margin: 0; position: absolute; inset: 0 0 auto; height: 100svh;
+    -webkit-mask-image: linear-gradient(#000 52%, transparent 96%); mask-image: linear-gradient(#000 52%, transparent 96%); }
+  .dusk-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dusk-line { position: absolute; left: 50%; top: 64svh; translate: -50% 0; margin: 0; text-align: center; width: min(33rem, 88vw); color: var(--cream); }
+  .dusk-line b { display: block; font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-3xl); line-height: .9; }
+  .dusk-line i { display: block; margin-top: .5rem; font-style: normal; font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); letter-spacing: .08em; text-transform: uppercase; color: #D9CDB9; }
+  .dusk-line span { display: block; margin-top: .6rem; font-size: var(--sc-t-lg); line-height: 1.4; color: #EFE6D4; }
 
-footer{display:grid;gap:var(--s-5);padding-bottom:calc(var(--s-8) + 72px)}
-@media (min-width:561px){footer{padding-bottom:var(--s-8)}}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-5);align-items:start}
-.foot img{width:140px}
-.help{max-width:52ch;display:grid;gap:var(--s-1)}
+  /* ---------------------------------------------------- step 3 · expand: the fire -- */
+  #fire .sc-stage { background: radial-gradient(60% 55% at 50% 42%, #2A160B 0%, #150E0A 55%, #0D0A08 100%); }
+  .fire-plate { position: absolute; left: 50%; top: 42%; height: 128svh; width: auto; translate: -50% -42%; max-width: none;
+    -webkit-mask-image: radial-gradient(40% 30% at 50% 40%, #000 0%, rgb(0 0 0 / .8) 30%, rgb(0 0 0 / .32) 62%, transparent 100%); mask-image: radial-gradient(40% 30% at 50% 40%, #000 0%, rgb(0 0 0 / .8) 30%, rgb(0 0 0 / .32) 62%, transparent 100%); opacity: .92; }
+  .fire-glow { position: absolute; left: 50%; top: 40%; width: 64vmin; height: 64vmin; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(closest-side, hsl(28 100% 55% / .42), hsl(18 90% 40% / .16) 55%, transparent 100%); mix-blend-mode: screen; will-change: opacity, transform; }
+  .embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+  .ring { position: absolute; left: 50%; top: 40%; width: 0; height: 0; z-index: 3; opacity: 0; }
+  .q { position: absolute; left: 0; top: 0; margin: 0; width: min(25rem, 78vw); text-align: center; will-change: transform, opacity; }
+  .q blockquote { margin: 0; font-family: var(--hand); font-weight: 700; font-size: clamp(1.35rem, 1rem + 1.1vw, 2rem); line-height: 1.1; color: #F7E6C8; text-wrap: balance; }
+  .q figcaption { margin-top: .6rem; font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); letter-spacing: .06em; text-transform: uppercase; color: #CDB79A; }
+  .stick { position: absolute; left: 0; top: 0; width: 220px; max-width: none; height: 64px; overflow: visible; z-index: 6; will-change: transform; filter: drop-shadow(0 3px 4px hsl(25 40% 3% / .6)); }
+  .stick path { stroke-linecap: round; stroke-linejoin: round; }
+  .stick .wood { fill: #8A5530; stroke: #3E2414; stroke-width: 1.2; }
+  .stick .grain { fill: none; stroke: #B57A45; stroke-width: 1; opacity: .8; }
+  .stick .notch { fill: none; stroke: #3E2414; stroke-width: 1.4; }
+  .stick .wrap { fill: none; stroke: #EADBBF; stroke-width: 3.4; }
+  .stick .wrap2 { fill: none; stroke: #A65E39; stroke-width: 3.4; }
+  .stick .cord { fill: none; stroke: #EADBBF; stroke-width: 1.2; }
+  .stick .feather { fill: #EFE6D4; stroke: #A65E39; stroke-width: 1; }
+  .stick .quill { fill: none; stroke: #A65E39; stroke-width: .9; }
+  .fire-intro { inset-inline: auto; left: 50%; top: 9vh; bottom: auto; translate: -50% 0; text-align: center; width: min(40rem, 88vw); }
+  .fire-intro h2 { margin: 0 0 .7rem; }
+  .fire-intro p { margin: 0 auto; max-width: 42ch; color: var(--sc-ink-soft); }
+  /* a dark pool behind the intro, sized to it in JS; a sibling, not part of the cue, so the scrim is real to every reader */
+  .fire-pool { position: absolute; left: 50%; translate: -50% 0; z-index: 19; pointer-events: none; opacity: 0;
+    background: radial-gradient(closest-side, hsl(25 30% 5% / .86), hsl(25 30% 5% / .6) 62%, transparent); }
+  .fire-note { position: absolute; right: var(--sc-gutter); bottom: 3.2vh; margin: 0; z-index: 5; color: #A8957D; white-space: nowrap; opacity: 0; }
 
-@media (max-width:900px){
-  /* the hero photo stands on its own, cropped to the circle, and the words follow on olive */
-  .hero{min-height:0;display:block;background:var(--olive)}
-  .hero > .bg{position:relative;inset:auto;height:auto;aspect-ratio:4/3;object-position:26% 66%}
-  .hero::before{bottom:auto;height:170px;background:linear-gradient(180deg,rgba(18,18,14,.78) 0%,rgba(18,18,14,.45) 55%,rgba(18,18,14,0) 100%)}
-  .hero > .wrap{padding-block:var(--s-5) var(--s-6);gap:var(--s-3)}
-  .hero .on-photo{text-shadow:none;color:var(--cream)}
-  .lockup .word{width:170px}
-  .lockup .sym{width:48px;margin-left:36px}
-  .next > .bg{aspect-ratio:3/2}
-  .problem .wrap,.proof .head,.principles .wrap,.peers .wrap:not(.reels),.next > .wrap{grid-template-columns:minmax(0,1fr)}
-  .memories{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .notes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .itin .mark{display:none}
-}
-@media (max-width:560px){
-  .steps li{grid-template-columns:88px minmax(0,1fr);gap:var(--s-4)}
-  .itin::before{background:rgba(16,16,12,.64)}
-  .itin > .bg{object-position:88% 60%}
-  .notes{grid-template-columns:minmax(0,1fr)}
-  .note.lead{grid-column:auto}
-  .float{left:0;right:0;bottom:0;width:100%;max-width:none}
-  .float-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-  .reel-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s-2)}
-  .reel{scroll-snap-align:start}
-  /* the retreat board recomposes: one print per row, alternating sides, overlapping a little */
-  .memories{grid-template-columns:minmax(0,1fr);gap:0}
-  .memories .mem{width:82%}
-  .memories .mem + .mem{margin-top:-14px}
-  .memories .mem:nth-child(odd){justify-self:start;transform:rotate(-1.4deg)}
-  .memories .mem:nth-child(even){justify-self:end;transform:rotate(1.2deg)}
-  .memories .mem:hover,.memories .mem:focus-visible{transform:rotate(0)}
-}
+  /* ---------------------------------------------------- step 4 · integrate -- */
+  #integrate .sc-stage { background: #0E1114; }
+  .home-bed { position: absolute; inset: -12% 0; }
+  .home-bed picture { display: block; width: 100%; height: 100%; }
+  .home-bed img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; opacity: .72; display: block; }
+  .home-print { position: absolute; right: 7vw; top: 24vh; bottom: auto; left: auto; width: min(30vw, 56svh); }
+  .home-print .print { rotate: 2.2deg; }
+  .home-copy { left: var(--sc-gutter); top: 11vh; bottom: auto; max-width: min(34rem, 44vw); }
+  .home-copy h2 { margin: 0 0 1rem; }
+  .home-copy .sc-body { margin: 0; color: var(--sc-ink-soft); max-width: 40ch; }
+  .after { left: var(--sc-gutter); right: calc(10vw + min(30vw, 56svh)); bottom: clamp(7.5rem, 17vh, 10rem); }
+  .after-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); max-width: 70rem; }
+  .after-list b { display: block; margin-bottom: .45rem; font-family: var(--hand); font-weight: 700; font-size: clamp(1.3rem, 1rem + 1.1vw, 2.05rem); line-height: 1.08; color: #F7E6C8; }
+  .after-list span { display: block; color: var(--sc-ink-soft); font-size: var(--sc-t-sm, .95rem); line-height: 1.45; max-width: 34ch; }
+  /* arrive / on the weekend / go home: the founders' own before, during and after, lit one column at a time */
+  .shift-wrap { left: var(--sc-gutter); right: calc(10vw + min(30vw, 56svh)); bottom: clamp(7.5rem, 17vh, 10rem); }
+  .shift-note { margin: 0 0 1rem; color: #A79D8C; }
+  .shift { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); }
+  .shift li { opacity: .3; transition: opacity .5s var(--sc-ease-out); }
+  .shift li.on { opacity: 1; }
+  .shift span { display: block; margin-bottom: .5rem; padding-bottom: .4rem; border-bottom: 1px dashed hsl(40 30% 80% / .35); font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); letter-spacing: .08em; text-transform: uppercase; color: #C8BBA6; }
+  .shift b { display: block; font-family: var(--hand); font-weight: 700; font-size: clamp(1.2rem, .9rem + 1vw, 1.9rem); line-height: 1.1; color: var(--cream); }
+  .shift li.past b { text-decoration: line-through; text-decoration-color: var(--rust); text-decoration-thickness: 2px; }
+  .shift li:last-child.on b { color: var(--amber); }
+
+  /* ---------------------------------------------------- the inlay -- */
+  .inlay-sec { padding: clamp(4.5rem, 9vh, 7rem) var(--sc-gutter) clamp(5.5rem, 10vh, 7rem); }
+  .inlay { --sc-ink: #1E1A15; --sc-ink-soft: #4C443A; --sc-accent: #8E4C2C; --sc-accent-ink: #F6F0E3; color: var(--sc-ink);
+    max-width: 82rem; margin: 0 auto; display: grid; grid-template-columns: 3.2rem 1fr 1.25fr 1fr; background: var(--paper);
+    box-shadow: 0 3px 6px hsl(30 30% 5% / .35), 0 40px 70px -30px hsl(30 30% 2% / .8); }
+  .panel { padding: clamp(1.6rem, 2.6vw, 2.6rem); border-left: 1px dashed hsl(30 15% 40% / .35); }
+  .panel:first-child { border-left: 0; }
+  .spine { background: var(--rust); color: #F6EEDF; padding: 1.4rem .6rem; display: flex; align-items: center; justify-content: center; }
+  .spine span { writing-mode: vertical-rl; rotate: 180deg; font-weight: 600; font-size: var(--sc-t-xs); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; }
+  .inlay h2 { margin: 0 0 1.1rem; font-weight: 600; font-size: var(--sc-t-xl); letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; }
+  .inlay h3 { margin: 1.8rem 0 .7rem; font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-xl); color: var(--rust); }
+  .side { margin: 0 0 .3rem; font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-lg); color: var(--rust); }
+  .tracks ol, .tracks ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .tracks li { border-bottom: 1px dotted hsl(30 15% 35% / .4); }
+  .tracks a { display: flex; gap: .8rem; padding: .5rem 0; color: inherit; text-decoration: none; font-size: var(--sc-t-sm); }
+  .tracks a span { font-family: var(--sc-font-mono); color: var(--sc-ink-soft); min-width: 1.8rem; }
+  @media (hover: hover) and (pointer: fine) { .tracks a:hover { color: var(--sc-accent); } }
+  .facts .tag { margin: -.4rem 0 1.2rem; font-family: var(--hand); font-weight: 700; font-size: var(--sc-t-lg); color: var(--rust); }
+  .facts dl { display: grid; grid-template-columns: 4.2rem 1fr; gap: .55rem 1rem; margin: 0 0 1.4rem; font-size: var(--sc-t-sm); line-height: 1.5; }
+  .facts dt { font-family: var(--sc-font-mono); text-transform: uppercase; font-size: var(--sc-t-xs); letter-spacing: .06em; color: var(--sc-ink-soft); padding-top: .15rem; }
+  .facts dd { margin: 0; }
+  details { border-top: 1px dotted hsl(30 15% 35% / .45); padding: .7rem 0; font-size: var(--sc-t-sm); }
+  summary { cursor: pointer; font-weight: 600; list-style-position: outside; }
+  details p { margin: .5rem 0 0; color: var(--sc-ink-soft); line-height: 1.55; }
+  .peers { margin: 1.4rem 0 0; font-size: var(--sc-t-sm); line-height: 1.6; color: var(--sc-ink-soft); }
+  .peers b { color: var(--sc-ink); }
+  .cta-panel img { width: 8.5rem; height: auto; display: block; margin: 0 0 1.6rem; }
+  .cta-panel p { margin: 0 0 1.4rem; font-size: var(--sc-t-sm); line-height: 1.6; color: var(--sc-ink-soft); max-width: 36ch; }
+  .cta-panel .small a { color: var(--sc-ink); text-underline-offset: 3px; }
+  .help { max-width: 82rem; margin: 2.4rem auto 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: var(--sc-t-sm); color: #CFC4B1; line-height: 1.6; }
+  .help b { color: var(--cream); }
+  .foot { max-width: 82rem; margin: 1.6rem auto 0; font-size: var(--sc-t-xs); color: #A79D8C; line-height: 1.8; }
+  .foot a { color: inherit; text-underline-offset: 3px; }
+
+  /* ---------------------------------------------------- the deck: cassette nav, where you are, and Register, all the way down -- */
+  .deck { position: fixed; left: 18px; bottom: 18px; z-index: 70; transition: transform .5s var(--sc-ease-out), opacity .5s, visibility 0s 0s; }
+  .deck.is-tucked { transform: translateY(140%); opacity: 0; visibility: hidden; transition: transform .5s var(--sc-ease-out), opacity .5s, visibility 0s .5s; }
+  @media (prefers-reduced-motion: reduce) { .deck.is-tucked { transform: none; } }
+  .deck-bar { display: flex; align-items: center; gap: .9rem; }
+  .deck-btn { display: flex; align-items: center; gap: .8rem; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; text-align: left; color: #1E1A15; }
+  .deck-btn svg { display: block; width: 132px; height: auto; filter: drop-shadow(0 6px 10px hsl(30 30% 5% / .45)); }
+  .deck-now { display: block; background: var(--paper); padding: .45rem .75rem .5rem; font-size: var(--sc-t-sm); font-weight: 500; line-height: 1.25; white-space: nowrap; rotate: -1deg;
+    box-shadow: 0 2px 4px hsl(30 30% 10% / .25), 0 10px 18px -8px hsl(30 30% 5% / .5); }
+  .deck-now b { display: block; font-family: var(--sc-font-mono); font-weight: 400; font-size: var(--sc-t-xs); letter-spacing: .06em; text-transform: uppercase; color: #4C443A; }
+  .deck-reg { --sc-accent: #8E4C2C; --sc-accent-ink: #F6F0E3; box-shadow: 0 2px 4px hsl(30 30% 10% / .3), 0 12px 22px -8px hsl(30 30% 5% / .6); }
+  .reel { transform-box: fill-box; transform-origin: center; }
+  .tape { transform-box: fill-box; transform-origin: center; }
+  .tracklist { position: absolute; left: 0; bottom: calc(100% + 12px); width: 17rem; background: var(--paper); color: #1E1A15; padding: 1.2rem 1.3rem 1.1rem;
+    box-shadow: 0 3px 6px hsl(30 30% 5% / .3), 0 24px 40px -16px hsl(30 30% 5% / .6); transform-origin: bottom left; }
+  .tracklist[hidden] { display: none; }
+  .tracklist .side { margin-top: .5rem; }
+  .tracklist ol { list-style: none; margin: 0 0 .4rem; padding: 0; }
+  .tracklist a { display: flex; gap: .7rem; padding: .32rem 0; color: inherit; text-decoration: none; font-size: var(--sc-t-sm); }
+  .tracklist a span { font-family: var(--sc-font-mono); color: #4C443A; min-width: 1.6rem; }
+  .tracklist a[aria-current="true"] { color: #8E4C2C; font-weight: 600; }
+  .tracklist a.btn { color: var(--sc-accent-ink); }
+  .deck-track::after { content: "\25B4"; margin-left: .45rem; font-size: .7em; color: #8E4C2C; }
+  .tracklist .btn { margin-top: .8rem; width: 100%; justify-content: center; }
+  /* wide screens: the cassette sits bottom left, Register rides top right, clear of the copy.
+     the title card carries Register at the very top, so both wait for the first scroll */
+  @media (min-width: 861px) {
+    .deck { inset: 18px; pointer-events: none; transition: opacity .4s, visibility 0s 0s; }
+    .deck-bar { position: absolute; left: 0; bottom: 0; pointer-events: auto; }
+    .deck-reg { position: fixed; right: var(--sc-gutter); top: 18px; pointer-events: auto; padding: .7rem 1.15rem; }
+    .tracklist { bottom: 100px; pointer-events: auto; }
+    .deck.is-early, .deck.is-tucked { transform: none; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+  }
+  @media (min-width: 861px) and (max-width: 1100px) {
+    .deck-now { display: none; }   /* a narrow landscape screen has prints where the slip would sit */
+  }
+
+  /* ---------------------------------------------------- tablet + phone -- */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: .8rem; padding: .9rem 1rem calc(74px + 1.4svh); align-items: stretch; }
+    .label-wrap { transform: none !important; translate: none !important; }  /* stacked under the sheet here: no drift, or it rides up over the last row of film */
+    .label { padding: .95rem 1.1rem 1rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; align-items: center; rotate: -.6deg; }
+    .label img { width: 5.4rem; margin: 0; }
+    .label h1 { margin: 0; font-size: clamp(.95rem, 4.3vw, 1.3rem); }
+    .label p { grid-column: 1 / -1; margin: .65rem 0 0; max-width: none; }
+    .label .btn, .label .count { display: none; }   /* the bar under it carries Register */
+    #top .sc-copy--lead { max-width: none; }
+    #top .sc-scrim--left { background: linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 95%, transparent) 0%,
+      color-mix(in oklab, var(--sc-canvas) 88%, transparent) 50%, color-mix(in oklab, var(--sc-canvas) 44%, transparent) 68%, transparent 84%); }
+    .method-line { max-width: none; }
+    .strip, .steps { grid-template-columns: repeat(2, 1fr); }
+    .steps { display: none; }
+    .strip a::after { content: attr(data-step); position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4rem .5rem .4rem; font-family: var(--hand); font-weight: 700; font-size: 1.05rem; line-height: 1.05; color: var(--cream);
+      background: linear-gradient(to top, hsl(30 30% 6% / .88), transparent); }
+    .hard-copy { top: auto; bottom: calc(80px + 4svh); max-width: none; }
+    .def { margin-bottom: .7rem; max-width: none; color: #E4DCCB; }
+    #hard .def span { display: none; }   /* the clip is the picture here: keep the headword, drop the gloss */
+    .pp, .wrong { display: none; }
+    .print--clip { inset: 0 0 auto 0; right: 0; top: 0; height: 52svh; width: 100%; aspect-ratio: auto; translate: none; rotate: none; border: 0; overflow: hidden; }
+    .print--clip figcaption { display: none; }
+    .phone-only { display: block; }
+    #hard .sc-scrim { z-index: 6;   /* above the clip (z 5): solid under the words, a short fade up into the picture */
+      background: linear-gradient(to top, #3F4135 0%, #3F4135 49%, color-mix(in oklab, #3F4135 70%, transparent) 54%, transparent 64%); }
+    @media (min-width: 600px) {   /* portrait tablet: the words need less of the screen, so the clip takes more */
+      .print--clip { height: 68svh; }
+      #hard .sc-scrim { background: linear-gradient(to top, #3F4135 0%, #3F4135 31%, color-mix(in oklab, #3F4135 70%, transparent) 35%, transparent 44%); }
+    }
+    .rail-lead { width: 80vw; }
+    .rail { align-items: flex-start; padding-top: 7svh; }
+    .cluster { height: 64svh; }
+    #camp .note { width: calc(25 * var(--u)) !important; }
+    #camp { --u: 2.1vw; }
+    .cluster > div { font-size: .92em; }
+    .dusk-line { top: 62svh; }
+    .q { width: min(19rem, 80vw); }
+    .home-print { display: none; }
+    @media (min-height: 600px) { .home-print { display: block; top: 6.5svh; right: var(--sc-gutter); width: 40vw; } }
+    .home-copy .sc-body, .home-print .print { transition: opacity .35s var(--sc-ease-out); }
+    #integrate:not(.is-shift) .home-print .print { opacity: 0; }
+    #integrate.is-shift .home-copy .sc-body { opacity: 0; }
+    .home-bed img { opacity: .5; }
+    .home-copy { top: 9svh; max-width: none; }
+    .after, .shift-wrap { right: var(--sc-gutter); bottom: calc(84px + 4svh); max-width: none; }
+    .after-list { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+    .after-list b { font-size: 1.3rem; margin-bottom: .15rem; }
+    .after-list span { max-width: none; }
+    .shift { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+    .shift-note { margin-bottom: .6rem; }
+    .shift b { font-size: 1.25rem; }
+    .shift span { margin-bottom: .3rem; padding-bottom: .25rem; }
+    .inlay { grid-template-columns: minmax(0, 1fr); }
+    .cta-panel { order: -1; border-top: 0; }
+    .fire-note { right: auto; left: 50%; translate: -50% 0; bottom: auto; top: 2.4svh; }
+    summary { padding-block: .7rem; }
+    .tracklist a { padding: .62rem 0; }
+    .inlay ol a, .inlay .panel a:not(.btn) { padding-block: .35rem; display: inline-block; }
+    .panel { border-left: 0; border-top: 1px dashed hsl(30 15% 40% / .35); }
+    .spine { padding: .7rem 1rem; }
+    .spine span { writing-mode: horizontal-tb; rotate: none; white-space: normal; text-align: center; }
+    .deck { left: 0; right: 0; bottom: 0; }
+    .deck-bar { gap: .6rem; background: hsl(60 8% 14% / .94); padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom)); backdrop-filter: blur(8px); }
+    .deck-btn { gap: .65rem; flex: 1; min-width: 0; color: var(--cream); min-height: 48px; }
+    .deck-btn svg { width: 64px; flex: none; filter: none; }
+    .deck-now { min-width: 0; background: none; padding: 0; box-shadow: none; rotate: none; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+    .deck-now b { color: #CFC4B1; }
+    .deck-reg { padding: .75rem 1rem; box-shadow: none; }
+    .wide-only { display: none; }
+    .tracklist { left: .75rem; right: .75rem; width: auto; bottom: calc(100% + 8px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loupe { display: none; }
+    .shift li { opacity: 1; }
+    .rm-hint { display: block; }
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#register">Skip to register interest</a>
+<div class="sc-grain" aria-hidden="true"></div>
 
-<div class="photo hero" id="top">
-  <img class="bg" src="img/hero-beach-croajingalong.jpg" srcset="img/hero-beach-croajingalong-1200.jpg 1200w, img/hero-beach-croajingalong.jpg 2200w" sizes="100vw" alt="Five men sitting in a circle talking on a wild beach below misty hills" width="2200" height="1467" fetchpriority="high">
-  <header class="top">
-    <div class="wrap">
-      <nav aria-label="Sections">
-        <a href="#problem">Why</a>
-        <a href="#how">How it works</a>
-        <a href="#proof">Past retreats</a>
-        <a href="#next">Next retreat</a>
-        <a href="blog/">Blog</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap">
-    <div class="lockup">
-      <img class="sym" src="img/wc-symbol-amber.png" alt="" width="574" height="216">
-      <img class="word" src="img/wc-logo-amber.png" alt="Wildly Calm" width="519" height="163">
-    </div>
-    <h1>Nurture the man. <em>Strengthen the boy.</em></h1>
-    <p class="sub">Small outdoor retreats for men in their twenties and thirties. Three days somewhere wild, something hard to do together, and the honest conversations that don't happen at the pub.</p>
-    <div class="hero-next">
-      <p class="on-photo">Next retreat: dates coming soon<br>Hike | Connect | Express</p>
-      <div class="hero-ctas"><a class="btn" href="{{CTA_URL}}" rel="noopener">{{CTA_LABEL}}</a><a class="btn ghost" href="#proof">Where we've been</a></div>
-    </div>
+<!-- the deck: the cassette is the page's nav (side A wild, side B calm; the reels run with the scroll),
+     the slip beside it says which step you are on, and Register stays with you all the way down. -->
+<div class="deck is-early">
+  <div class="deck-bar">
+    <button class="deck-btn" type="button" aria-expanded="false" aria-controls="tracklist">
+      <span class="vh">The four steps: open the tracklist</span>
+      <svg viewBox="0 0 120 76" aria-hidden="true">
+        <g class="shell">
+          <rect x="2" y="2" width="116" height="72" rx="7" fill="#2C2E24" stroke="#16170F" stroke-width="2"/>
+          <rect x="9" y="7" width="102" height="44" rx="3" fill="#ECE5D6"/>
+          <rect x="9" y="7" width="102" height="9" rx="3" fill="#A65E39"/>
+          <text x="15" y="14" font-family="Montserrat, sans-serif" font-size="6" font-weight="700" letter-spacing="1" fill="#F6EEDF">WILDLY CALM</text>
+          <text class="side-letter" x="14" y="44" font-family="Gaegu, cursive" font-size="15" font-weight="700" fill="#A65E39">A</text>
+          <text class="side-word" x="104" y="44" text-anchor="end" font-family="Gaegu, cursive" font-size="11" font-weight="700" fill="#3A332B">wild</text>
+          <rect x="31" y="22" width="58" height="22" rx="11" fill="#17130F"/>
+          <clipPath id="win"><rect x="31" y="22" width="58" height="22" rx="11"/></clipPath>
+          <g clip-path="url(#win)">
+            <circle class="tape tape-l" cx="45" cy="33" r="13" fill="#4A3426"/>
+            <circle class="tape tape-r" cx="75" cy="33" r="13" fill="#4A3426"/>
+          </g>
+          <g class="reel reel-l"><circle cx="45" cy="33" r="5.5" fill="#ECE5D6"/><path d="M45 28.2v2.6M45 35.2v2.6M40.2 33h2.6M47.2 33h2.6M41.6 29.6l1.8 1.8M46.6 34.6l1.8 1.8" stroke="#17130F" stroke-width="1.3"/></g>
+          <g class="reel reel-r"><circle cx="75" cy="33" r="5.5" fill="#ECE5D6"/><path d="M75 28.2v2.6M75 35.2v2.6M70.2 33h2.6M77.2 33h2.6M71.6 29.6l1.8 1.8M76.6 34.6l1.8 1.8" stroke="#17130F" stroke-width="1.3"/></g>
+          <path d="M22 74 L28 56 H92 L98 74" fill="#23251C" stroke="#16170F" stroke-width="1.5"/>
+          <circle cx="40" cy="66" r="2.2" fill="#0F100B"/><circle cx="80" cy="66" r="2.2" fill="#0F100B"/>
+        </g>
+      </svg>
+      <span class="deck-now"><b class="deck-side">Side A</b><span class="deck-track">The sheet</span></span>
+    </button>
+    <a class="btn deck-reg" href="#register">{{CTA_SHORT}}<span class="wide-only">{{CTA_SHORT_REST}}</span></a>
   </div>
-</div>
-
-<section class="problem" id="problem">
-  <canvas class="topo" id="topo" width="720" height="720" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Sound familiar?</p>
-      <h2>Surrounded by people. Nobody who knows how you're really going.</h2>
-      <ul class="pains">
-        <li><q>Good, mate. Flat out.</q><p>Run club, catch-ups, a birthday on the weekend. A full calendar, and the real stuff never comes up.</p></li>
-        <li><q>I'll sort it out myself.</q><p>The lone wolf habit: never asking for help, never saying it out loud.</p></li>
-        <li><q>Therapy's not really me.</q><p>Fair enough. A paddle, a campfire and a few other blokes is an easier place to start.</p></li>
-      </ul>
-      <p class="answer"><span>That's what Wildly Calm is: the easier place to start.</span></p>
-    </div>
-    <div class="print"><figure class="torn-1"><img src="img/hug-bunya.jpg" alt="Two men hugging on a riverbank, faces hidden under sun hats" width="1400" height="933" style="--ar:4/5" loading="lazy"><figcaption>Camp Bunya - Men's Retreat</figcaption></figure></div>
-  </div>
-</section>
-
-<section class="photo itin" id="how">
-  <img class="bg" src="img/fire-bunya.jpg" alt="Sleeping bags and logs around a smoking campfire on a riverbank clearing" width="1400" height="933" loading="lazy">
-  <img class="mark" src="img/wc-logo-cream.png" alt="" width="519" height="163">
-  <div class="wrap">
-    <p class="on-photo">How a weekend works</p>
-    <h2>Something hard first. Then the talk comes easier.</h2>
-    <ol class="steps">
-      <li><div class="print"><figure class="torn-2"><img src="img/snow-tors-snowies.jpg" alt="Two men with walking sticks crossing snow" width="1600" height="1068" loading="lazy"></figure></div><span><span class="n">Step 1:</span><b>Do something hard</b><span class="d">A paddle, a hike, a cold river. It gets you out of your head and into your body.</span></span></li>
-      <li><div class="print"><figure class="torn-3"><img src="img/lunch-snowgums-snowies.jpg" alt="Four men eating lunch from one pot in the snow gums" width="1400" height="935" loading="lazy"></figure></div><span><span class="n">Step 2:</span><b>Build the space</b><span class="d">Fire, food, firewood, a few ground rules. Everyone pitches in.</span></span></li>
-      <li><div class="print"><figure class="torn-4"><img src="img/beach-circle-croajingalong.jpg" alt="Men sitting in a loose circle on a beach" width="1400" height="933" loading="lazy"></figure></div><span><span class="n">Step 3:</span><b>Open up inside it</b><span class="d">Deep listening, sharing round the fire, and a few daft games so it never gets too heavy.</span></span></li>
-      <li><div class="print"><figure class="torn-1"><img src="img/group-croajingalong.jpg" alt="Eleven men grinning on a beach, arms round each other" width="2000" height="1333" loading="lazy"></figure></div><span><span class="n">Step 4:</span><b>Take it home</b><span class="d">The group chat keeps going after. So do the friendships.</span></span></li>
+  <nav class="tracklist" id="tracklist" hidden aria-label="The four steps">
+    <p class="side">Side A: Wild</p>
+    <ol>
+      <li><a href="#hard" data-t="hard"><span>A1</span>Something hard</a></li>
+      <li><a href="#camp" data-t="camp"><span>A2</span>A safe space</a></li>
     </ol>
-  </div>
-</section>
-
-<section class="proof" id="proof">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <p class="eyebrow">Where we've been</p>
-        <h2>It's not an adventure unless something goes wrong.</h2>
-      </div>
-      <p>Four retreats since a spontaneous kayaking weekend in 2025. Islands, rivers, coast and snow.</p>
-    </div>
-    <div class="board">
-      <img class="back" src="img/sunset-broughton.jpg" alt="" width="1800" height="1176" loading="lazy">
-      <div class="memories">
-        <a class="mem" href="retreats/broughton-island.html"><div class="print"><figure class="torn-2"><img src="img/kayaks-broughton.jpg" alt="A raft of sea kayaks on flat water" width="1400" height="915" loading="lazy"><figcaption><b>Broughton Island</b>Mar 2025 - where it started<i>See the retreat</i></figcaption></figure></div></a>
-        <a class="mem" href="retreats/camp-bunya.html"><div class="print"><figure class="torn-4"><img src="img/watermelon-bunya.jpg" alt="A man in a bucket hat biting into watermelon in a kayak" width="1400" height="933" loading="lazy"><figcaption><b>Camp Bunya</b>Oct 2025 - river, yoga, fire<i>See the retreat</i></figcaption></figure></div></a>
-        <a class="mem" href="retreats/croajingalong.html"><div class="print"><figure class="torn-1"><img src="img/camp-croajingalong.jpg" alt="Two men laughing at camp" width="1400" height="933" loading="lazy"><figcaption><b>Croajingalong</b>Feb 2026 - three days on the coast<i>See the retreat</i></figcaption></figure></div></a>
-        <a class="mem" href="retreats/the-snowies.html"><div class="print"><figure class="torn-3"><img src="img/fireside-drawing-snowies.jpg" alt="A man drawing by a stone fireplace" width="1400" height="935" loading="lazy"><figcaption><b>The Snowies</b>Sep 2026 - snow, sauna, ice bath<i>See the retreat</i></figcaption></figure></div></a>
-      </div>
-    </div>
-    <div class="voices">
-      <h3>In their words</h3>
-      <div class="notes">
-      <div class="note lead"><div class="card torn-3"><blockquote>"I knew I was in a slump, a proper downturn mentally before this trip. It wasn't till I was on the drive home that it truly hit me how important this trip was to the trajectory of my year."</blockquote><cite>Croajingalong participant</cite></div></div>
-      <div class="note"><div class="card torn-1"><blockquote>"There simply isn't enough space in my life for deep conversations with men."</blockquote><cite>Camp Bunya participant</cite></div></div>
-      <div class="note"><div class="card torn-2"><blockquote>"A space where a group of men can be boys. And boys can be men."</blockquote><cite>Camp Bunya participant</cite></div></div>
-      <div class="note"><div class="card torn-4"><blockquote>"I have had vulnerable conversations with other men. But not in such an intentional and accepting environment."</blockquote><cite>Croajingalong participant</cite></div></div>
-      <div class="note"><div class="card torn-1"><blockquote>"There was such a different energy from the first day's bridge jumps, with what felt like 12 individuals, compared to the end of the trip feeling like 1 brotherhood."</blockquote><cite>Camp Bunya participant</cite></div></div>
-      <div class="note"><div class="card torn-3"><blockquote>"I went into it with a certain expectation of the walk being a doddle and instead it was a bush bash. A bushbash is no longer a thing of dread but rather simply something to do."</blockquote><cite>Croajingalong participant</cite></div></div>
-      <div class="note"><div class="card torn-4"><blockquote>"The environment was set up right from the start to be very comfortable and safe emotionally."</blockquote><cite>Croajingalong participant</cite></div></div>
-      <div class="note"><div class="card torn-2"><blockquote>"Had never done a deep listening. Never had the opportunity. Powerful experience."</blockquote><cite>Camp Bunya participant</cite></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="principles" id="who">
-  <div class="wrap">
-    <div class="p-head">
-      <img class="sym" src="img/wc-symbol-cream.png" alt="" width="574" height="216">
-      <img class="logo" src="img/wc-logo-cream.png" alt="Wildly Calm" width="519" height="163">
-      <h2>Our guiding principles</h2>
-    </div>
-    <div class="p-list">
-      <div><b>Community</b><p>Growing together and leaning on each other. There's more to life than being a lone wolf, and it's a relief to be around men without the judgement and ego.</p></div>
-      <div><b>Play</b><p>What's the point unless you're having fun? We make room for the boy inside who still wants to be silly, go on adventures and climb trees.</p></div>
-      <div><b>Authenticity</b><p>Dropping the act of being "one of the boys", leaving the toxic stuff behind and stepping into a healthier way of being a man.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="peers">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Who we are</p>
-      <h2>Peers, not counsellors.</h2>
-      <p class="founders"><span>Lockie Ranson<small>co-founder</small></span><span>Kieran Maguire<small>co-founder</small></span><span>Sam Davis<small>co-founder</small></span></p>
-    </div>
-    <div>
-      <p>Wildly Calm is run by three mates. None of us is a therapist and we don't pretend to be. No guru at the front and no shouting at the sky. Just men who have sat in the circle ourselves and now help hold it. If someone needs more than a weekend can give, our job is to help him find it.</p>
-      <p class="small" style="margin-top:12px">Brand by Rosie. Wildly Calm is a NSW not-for-profit incorporated association.</p>
-    </div>
-  </div>
-  <div class="wrap reels">
-    <p class="eyebrow">Meet us</p>
-    <div class="reel-grid">
-      <figure class="reel" data-who="lockie"><div class="frame"><video id="reel-lockie" playsinline preload="none" poster="video/lockie-calm.jpg" src="video/lockie-calm.mp4" aria-label="Lockie, the calm side"></video><button type="button" class="play" aria-labelledby="reel-lockie"></button></div><figcaption><b>Lockie</b><span class="sides"><button type="button" aria-pressed="true" data-side="calm">Calm side</button><button type="button" aria-pressed="false" data-side="wild">Wild side</button></span></figcaption></figure>
-      <figure class="reel" data-who="kieran"><div class="frame"><video id="reel-kieran" playsinline preload="none" poster="video/kieran-calm.jpg" src="video/kieran-calm.mp4" aria-label="Kieran, the calm side"></video><button type="button" class="play" aria-labelledby="reel-kieran"></button></div><figcaption><b>Kieran</b><span class="sides"><button type="button" aria-pressed="true" data-side="calm">Calm side</button><button type="button" aria-pressed="false" data-side="wild">Wild side</button></span></figcaption></figure>
-      <figure class="reel" data-who="sam"><div class="frame"><video id="reel-sam" playsinline preload="none" poster="video/sam-calm.jpg" src="video/sam-calm.mp4" aria-label="Sam, the calm side"></video><button type="button" class="play" aria-labelledby="reel-sam"></button></div><figcaption><b>Sam</b><span class="sides"><button type="button" aria-pressed="true" data-side="calm">Calm side</button><button type="button" aria-pressed="false" data-side="wild">Wild side</button></span></figcaption></figure>
-    </div>
-  </div>
-</section>
-<script>
-document.querySelectorAll('.reel').forEach(function(f){
-  var v=f.querySelector('video'),fr=f.querySelector('.frame'),who=f.dataset.who,name=f.querySelector('b').textContent;
-  f.querySelector('.play').addEventListener('click',function(){v.controls=true;fr.classList.add('playing');v.play();});
-  f.querySelectorAll('.sides button').forEach(function(b){
-    b.addEventListener('click',function(){
-      var s=b.dataset.side;
-      f.querySelectorAll('.sides button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
-      v.pause();v.controls=false;fr.classList.remove('playing');v.poster='video/'+who+'-'+s+'.jpg';v.src='video/'+who+'-'+s+'.mp4';
-      v.setAttribute('aria-label',name+', the '+s+' side');
-    });
-  });
-  v.addEventListener('play',function(){document.querySelectorAll('.reel video').forEach(function(o){if(o!==v)o.pause()})});
-});
-</script>
-
-<section class="photo next" id="next">
-  <img class="bg" src="img/river-bunya-wide.jpg" alt="Men paddling past reeds on a bush river" width="2000" height="1333" loading="lazy">
-  <div class="wrap">
-    <div>
-      <img class="sym" src="img/wc-symbol-amber.png" alt="" width="574" height="216">
-      <h2>The next retreat</h2>
-      <div class="on-photo"><span>Hike | Connect | Express</span></div>
-      <dl class="details">
-        <dt>When</dt><dd>Dates coming soon</dd>
-        <dt>Where</dt><dd>Somewhere wild, announced with the dates</dd>
-        <dt>What</dt><dd>Three days outdoors: something hard together, camping, fire and the circle</dd>
-        <dt>Who</dt><dd>Men in their twenties and thirties. Small group, on purpose.</dd>
-      </dl>
-      <div class="faq">
-        <div><b>Do I need to be fit or outdoorsy?</b><p>No. You don't need to be good at talking about feelings either. You just need to turn up.</p></div>
-        <div><b>Is this therapy?</b><p>No. It's peers, not counsellors. If you need more support, we'll help you find it.</p></div>
-      </div>
-    </div>
-    <div id="register">
-      <div class="form">
-        <h3>{{CTA_TITLE}}</h3>
-        <p class="hint">{{CTA_NOTE}}</p>
-        <a class="btn" href="{{CTA_URL}}" rel="noopener">{{CTA_LABEL}}</a>
-        <p class="alt">Questions? Message <a href="https://www.instagram.com/wildlycalmretreats/" rel="noopener">@wildlycalmretreats</a> or email <code>wildlycalmretreats@gmail.com</code></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="wrap">
-  <div class="foot">
-    <img src="img/wc-logo-01.png" alt="Wildly Calm" width="519" height="163">
-    <div class="help">
-      <b>Need to talk to someone now?</b>
-      <p>Lifeline 13 11 14 · MensLine Australia 1300 78 99 78 · Emergency 000</p>
-      <p class="small">Free and open 24/7. A weekend away is no substitute for them.</p>
-    </div>
-  </div>
-  <p class="small">Wildly Calm · Sydney, NSW · ABN 11 518 768 964 · <a href="blog/">Blog</a> · <a href="https://www.instagram.com/wildlycalmretreats/" rel="noopener">@wildlycalmretreats</a></p>
-</footer>
-
-<div class="float" id="float">
-  <div class="float-bar">
-    <div class="t"><b>Next retreat · dates soon</b><span>Hike | Connect | Express</span></div>
-    <a class="btn" href="{{CTA_URL}}" rel="noopener">{{CTA_SHORT}}</a>
-  </div>
+    <p class="side">Side B: Calm</p>
+    <ol>
+      <li><a href="#fire" data-t="fire"><span>B1</span>Expand within it</a></li>
+      <li><a href="#integrate" data-t="integrate"><span>B2</span>Integrate</a></li>
+    </ol>
+    <a class="btn" href="#register">{{CTA_LABEL}}</a>
+  </nav>
 </div>
 
+<main>
+
+  <!-- THE SHEET: curiosity. pin. Every frame of five weekends on one lightbox, all of it in view; the loupe pushes into the circled one. -->
+  <section id="top" data-sc-act="pin" data-sc-span="2.0">
+    <div data-sc-stage>
+      <div class="lightbox" data-sc-parallax="-0.8" aria-hidden="true"></div>
+      <canvas class="sheet-cv" role="img" aria-label="A contact sheet of 537 photographs from five Wildly Calm weekends, 2025 to 2026, with one frame circled in grease pencil"></canvas>
+      <figure class="pushin" aria-hidden="true"><img src="assets/img/drive-packs.webp" srcset="assets/img/drive-packs-m.webp 1000w, assets/img/drive-packs.webp 2000w" sizes="(max-width: 860px) 260vw, 100vw" alt=""></figure>
+      <div class="loupe" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="sheet-slot" aria-hidden="true"></div>
+        <div class="label-wrap" data-sc-parallax="0.9">
+          <div class="label torn-2" data-sc-cue="0 0.24 0">
+            <img src="assets/img/wc-logo-01.png" width="519" height="163" alt="Wildly Calm">
+            <h1>Nurture the man. Strengthen the boy.</h1>
+            <p>Retreats for men in their 20s and 30s. Challenging, wild experiences, and calm, grounded vulnerability.</p>
+            <a class="btn" href="#register">{{CTA_LABEL}}</a>
+            <span class="count" aria-hidden="true">537 frames, five weekends. Scroll in.</span>
+          </div>
+        </div>
+      </div>
+      <div class="sc-scrim sc-scrim--left dark tail-scrim" style="--sc-scrim-a: 88%; opacity: 0" aria-hidden="true"></div>
+      <div class="sc-copy sc-copy--lead dark tail" data-sc-cue="0.56 1 0.14 0">
+        <p class="eyebrow">Sound familiar?</p>
+        <h2 class="sc-display sc-display--md">Feeling isolated. Numb, stuck. Too masculine, or not masculine enough.</h2>
+        <p class="sc-body">Wildly Calm is for men whose need for change is greater than the need to stay the same.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE METHOD: orientation. flow. The four steps as four frames off the roll; each one opens its act. -->
+  <section id="method" class="method" data-sc-act="flow">
+    <div class="method-in">
+      <p class="method-line" data-sc-in>Growth begins at the edge of discomfort, <em>and deepens in community.</em></p>
+      <p class="cap method-eye" id="how">Every weekend, the same four steps</p>
+      <ol class="strip" data-sc-in aria-label="The four steps of a Wildly Calm retreat">
+        <li><a href="#hard" data-step="Go through something hard"><img src="assets/img/hard-bash-m.webp" width="1000" height="667" alt="Step 1, go through something hard: men with packs pushing through fallen trees" loading="lazy"><span class="n" aria-hidden="true">1</span></a></li>
+        <li><a href="#camp" data-step="Build a safe space"><img src="assets/img/camp-kitchen-m.webp" width="1000" height="668" alt="Step 2, build a safe space: two men setting up the camp kitchen" loading="lazy"><span class="n" aria-hidden="true">2</span></a></li>
+        <li><a href="#fire" data-step="Expand within that space"><img src="assets/img/fire-m.webp" width="750" height="1000" alt="Step 3, expand within that space: the fire at night" loading="lazy"><span class="n" aria-hidden="true">3</span></a></li>
+        <li><a href="#integrate" data-step="Integrate"><img src="assets/img/home-walk-m.webp" width="1000" height="667" alt="Step 4, integrate: men with their packs on, walking out along the beach" loading="lazy"><span class="n" aria-hidden="true">4</span></a></li>
+      </ol>
+      <ol class="steps" aria-hidden="true">
+        <li><span>Side A · wild</span>Go through something hard</li>
+        <li><span>Side A · wild</span>Build and contribute towards a safe space</li>
+        <li><span>Side B · calm</span>Expand and learn within that space</li>
+        <li><span>Side B · calm</span>The journey back. Integrate.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- STEP 1 · SOMETHING HARD: thrill. scrub, Blake's footage of a crew working a canoe over the ledge above a rapid, Barrington River. -->
+  <section id="hard" class="dark" data-sc-act="scrub" data-sc-span="2.1" data-sc-dwell="0.1">
+    <div data-sc-stage>
+      <div class="pp pp-snow" data-sc-parallax="-0.9"><figure class="print"><img src="assets/img/hard-snow-m.webp" width="1000" height="668" alt="Two men walking into the snow, the Snowies" loading="lazy"><figcaption>The Snowies, Sep 2026</figcaption></figure></div>
+      <div class="pp pp-jump" data-sc-parallax="0.6"><figure class="print"><img src="assets/img/hard-jump-m.webp" width="667" height="1000" alt="A man mid-air jumping off a bridge into the river, Camp Bunya" loading="lazy"><figcaption>Bridge jump</figcaption></figure></div>
+      <div class="pp pp-grin" data-sc-parallax="1.2"><figure class="print"><img src="assets/img/hard-grin-m.webp" width="1000" height="668" alt="A paddler in a helmet grinning after the rapids, Barrington River" loading="lazy"><figcaption>Barrington, Dec 2026</figcaption></figure></div>
+      <div class="pp pp-bash" data-sc-parallax="-0.5">
+        <p class="scrawl">"A bushbash is no longer a thing of dread but rather simply something to do." <span>Croajingalong participant</span></p>
+        <figure class="print"><img src="assets/img/hard-bash-m.webp" width="1000" height="667" alt="Men with packs pushing through fallen trees on a bush bash, Croajingalong" loading="lazy"><figcaption>Croajingalong, Feb 2026</figcaption></figure>
+      </div>
+      <p class="wrong" data-sc-parallax="0.3">It's not an adventure unless something goes wrong..</p>
+      <figure class="print print--clip">
+        <picture><source media="(max-width: 860px)" srcset="assets/img/hard-poster-m.webp"><img class="sc-stage__poster" src="assets/img/hard-poster.webp" alt=""></picture>
+        <video data-sc-scrub data-sc-src="assets/hard.mp4" data-sc-src-mobile="assets/hard-m.mp4" muted playsinline aria-label="A crew in helmets hauling and paddling a canoe over a rock ledge above a rapid on the Barrington River"></video>
+        <figcaption>Barrington River, Dec 2026</figcaption>
+      </figure>
+      <div class="sc-scrim sc-scrim--band phone-only" aria-hidden="true"></div>
+      <div class="sc-copy hard-copy" data-sc-cue="0 1 0 0.08">
+        <p class="def"><b>wildly</b>/ˈwʌɪldli/ adverb<span>In an uncontrolled manner, or to an extreme degree. Actions without restraint.</span></p>
+        <p class="step"><b>1</b>of 4</p>
+        <h2 class="sc-display sc-display--md" data-sc-kinetic="lines">Go through something hard.</h2>
+        <p class="sc-body">A long hike, a cold river, a rapid you'd rather walk round. Challenged physically, mentally, emotionally and spiritually.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 · A SAFE SPACE: belonging and play. pan, a scrapbook wall travelling sideways, prints at different depths. -->
+  <section id="camp" data-sc-act="pan" data-sc-span="2.0">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.03">
+        <div class="rail-lead">
+          <p class="step"><b>2</b>of 4</p>
+          <h2 class="sc-display sc-display--md">Build and contribute towards a safe space.</h2>
+          <p class="sc-body">The whole group builds it and holds it: the camp, the fire, the food, the ground rules. Free from judgement.</p>
+          <p class="rm-hint">Scroll sideways for the rest of camp &rarr;</p>
+        </div>
+        <div class="cluster c1">
+          <div style="left:0;top:6%;width:calc(30 * var(--u))" data-sc-parallax="-0.5"><figure class="print"><img src="assets/img/camp-tent-m.webp" width="1000" height="668" alt="Men resting in the shade of a big white tent, Barrington River" loading="lazy"><figcaption>Barrington, Dec 2026</figcaption></figure></div>
+          <div style="left:calc(24 * var(--u));top:46%;width:calc(19 * var(--u))" data-sc-parallax="0.7"><figure class="print tape" style="rotate:3deg"><img src="assets/img/camp-guitar-m.webp" width="1000" height="668" alt="A guitar being played under a tarp" loading="lazy"><figcaption>Guitar o'clock</figcaption></figure></div>
+          <div style="left:calc(40 * var(--u));top:10%;width:calc(17 * var(--u))" data-sc-parallax="-0.2"><figure class="print" style="rotate:-2.5deg"><img src="assets/img/camp-kitchen-m.webp" width="1000" height="668" alt="Two men setting up the camp kitchen" loading="lazy"><figcaption>Camp kitchen</figcaption></figure></div>
+        </div>
+        <div class="cluster c2">
+          <div style="left:0;top:14%;width:calc(25 * var(--u))" data-sc-parallax="0.4"><figure class="print" style="rotate:-2deg"><img src="assets/img/camp-shave-m.webp" width="1000" height="667" alt="One man shaving another's beard, both laughing, Camp Bunya" loading="lazy"><figcaption>Camp Bunya, Oct 2025</figcaption></figure></div>
+          <div style="left:calc(21 * var(--u));top:52%;width:calc(20 * var(--u))" data-sc-parallax="-0.6"><figure class="print tape" style="rotate:2deg"><img src="assets/img/camp-tea-m.webp" width="1000" height="667" alt="Tea being poured into a row of small cups" loading="lazy"><figcaption>Tea</figcaption></figure></div>
+          <div class="note torn-1" style="left:calc(30 * var(--u));top:8%;width:calc(19 * var(--u));rotate:2deg"><h3>Play</h3><p>What's the point unless you're having fun? We make room for the boy inside who still wants to be silly, go on adventures and climb trees.</p></div>
+        </div>
+        <div class="cluster c3">
+          <div style="left:0;top:40%;width:calc(24 * var(--u))" data-sc-parallax="0.6"><figure class="print" style="rotate:1.5deg"><img src="assets/img/camp-melon-m.webp" width="1000" height="667" alt="Eating watermelon in the kayaks" loading="lazy"><figcaption>Lunch in the kayaks</figcaption></figure></div>
+          <div style="left:calc(17 * var(--u));top:4%;width:calc(22 * var(--u))" data-sc-parallax="-0.4"><figure class="print tape" style="rotate:-3deg"><img src="assets/img/camp-hug-m.webp" width="1000" height="667" alt="Two men hugging in a clearing, Camp Bunya" loading="lazy"><figcaption>Camp Bunya</figcaption></figure></div>
+          <div class="note torn-3" style="left:calc(33 * var(--u));top:48%;width:calc(19 * var(--u));rotate:-2deg"><h3>Community</h3><p>Growing together and leaning on each other. There's more to life than being a lone wolf, and it's a relief to be around men without the judgement and ego.</p></div>
+        </div>
+        <div class="cluster c4">
+          <div style="left:0;top:8%;width:calc(24 * var(--u))" data-sc-parallax="-0.5"><figure class="print" style="rotate:-1.5deg"><img src="assets/img/camp-hammock-m.webp" width="1000" height="663" alt="Hammocks strung under a tarp among rocks, Broughton Island" loading="lazy"><figcaption>Broughton Island, Mar 2025</figcaption></figure></div>
+          <div style="left:calc(19 * var(--u));top:50%;width:calc(19 * var(--u))" data-sc-parallax="0.8"><figure class="print tape" style="rotate:2.5deg"><img src="assets/img/camp-van-m.webp" width="1000" height="750" alt="Washing up in the back of a van in the snow gums" loading="lazy"><figcaption>The Snowies, Sep 2026</figcaption></figure></div>
+          <div style="left:calc(30 * var(--u));top:2%;width:calc(20 * var(--u))" data-sc-parallax="0.2"><figure class="print" style="rotate:3deg"><img src="assets/img/camp-stretch-m.webp" width="1000" height="667" alt="A morning stretch on the grass in woodsmoke and low sun, Camp Bunya" loading="lazy"><figcaption>Morning, Camp Bunya</figcaption></figure></div>
+          <div class="note torn-4" style="left:calc(44 * var(--u));top:44%;width:calc(19 * var(--u));rotate:-1.5deg"><h3>Authenticity</h3><p>Dropping the act of being "one of the boys", leaving the toxic stuff behind and stepping into a healthier way of being a man.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE FLIP · DUSK: stillness, authored silence. flow, the ground drifts to dusk and the tape turns over to side B. -->
+  <section id="dusk" class="dusk dark" data-sc-act="flow" data-sc-drift="#2B2229">
+    <figure class="dusk-fig"><img src="assets/img/dusk-tent.webp" srcset="assets/img/dusk-tent-m.webp 1000w, assets/img/dusk-tent.webp 2000w" sizes="100vw" alt="Dusk over the camp and the big white tent, hills behind, Barrington River" loading="lazy"></figure>
+    <p class="dusk-line" data-sc-in><b>calm</b><i>/kɑːm/ adjective &amp; verb</i><span>A state of tranquility, peace, or stillness. As a verb, to soothe.</span></p>
+  </section>
+
+  <!-- STEP 3 · EXPAND, THE FIRE: intimacy, the peak. pin + bespoke ring. Their words come round to you one at a time. -->
+  <section id="fire" class="dark" data-sc-act="pin" data-sc-span="3.2" data-sc-drift="#120E0B">
+    <div data-sc-stage>
+      <img class="fire-plate" src="assets/img/fire.webp" width="1500" height="2000" alt="" loading="lazy">
+      <div class="fire-glow" aria-hidden="true"></div>
+      <canvas class="embers" aria-hidden="true"></canvas>
+      <div class="ring" role="list" aria-label="In their words: what men wrote after their weekend">
+        <figure class="q" role="listitem"><blockquote>"There simply isn't enough space in my life for deep conversations with men."</blockquote><figcaption>Camp Bunya participant</figcaption></figure>
+        <figure class="q" role="listitem"><blockquote>"Had never done a deep listening. Never had the opportunity. Powerful experience."</blockquote><figcaption>Camp Bunya participant</figcaption></figure>
+        <figure class="q" role="listitem"><blockquote>"I have had vulnerable conversations with other men. But not in such an intentional and accepting environment."</blockquote><figcaption>Croajingalong participant</figcaption></figure>
+        <figure class="q" role="listitem"><blockquote>"The environment was set up right from the start to be very comfortable and safe emotionally."</blockquote><figcaption>Croajingalong participant</figcaption></figure>
+        <figure class="q" role="listitem"><blockquote>"There was such a different energy from the first day's bridge jumps, with what felt like 12 individuals, compared to the end of the trip feeling like 1 brotherhood."</blockquote><figcaption>Camp Bunya participant</figcaption></figure>
+        <figure class="q" role="listitem"><blockquote>"A space where a group of men can be boys. And boys can be men."</blockquote><figcaption>Camp Bunya participant</figcaption></figure>
+        <svg class="stick" viewBox="0 0 220 64" aria-hidden="true"><path class="wood" d="M7 21.5 C60 18.6 130 16.6 211 14.6 C214.5 14.6 215.5 19.4 212 20.2 C130 22.4 62 25.4 9 29.6 C4.6 30 3.4 22 7 21.5 Z"/><path class="grain" d="M28 24.6 C80 22 140 20.2 200 18.2 M70 25 C100 23.6 120 23 150 22.2"/><path class="notch" d="M122 17.6 l2.4 3.6 M130 17.4 l2.4 3.6 M138 17.2 l2.4 3.6"/><path class="wrap" d="M38 19.6 v9.4 M43.5 19.3 v9.4 M49 19 v9.4"/><path class="wrap2" d="M54.5 18.8 v9.4"/><path class="cord" d="M46 28.6 C45.4 35 43.6 40 41.4 44"/><path class="feather" d="M41.4 44 C34.6 48.6 32.6 56 34.4 61.4 C39.6 57.6 43.6 51 41.4 44 Z"/><path class="quill" d="M41.4 44 L35.6 60.4"/></svg>
+      </div>
+      <div class="fire-pool" aria-hidden="true"></div>
+      <div class="sc-copy fire-intro" data-sc-cue="0 0.16 0">
+        <p class="step"><b>3</b>of 4</p>
+        <h2 class="sc-display sc-display--md">Expand and learn within that space.</h2>
+        <p class="sc-body">Deep listening, the Big Stick, painting the man you want to be, and whatever gets said round the fire.</p>
+      </div>
+      <p class="fire-note cap">Anonymous, from the feedback forms</p>
+    </div>
+  </section>
+
+  <!-- STEP 4 · INTEGRATE: reflection. pin, one frame; a man's words from the drive home, then arrive / on the weekend / go home. -->
+  <section id="integrate" class="dark" data-sc-act="pin" data-sc-span="1.6" data-sc-drift="#0E1114">
+    <div data-sc-stage>
+      <div class="home-bed" data-sc-parallax="-1.3" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="assets/img/home-dawn-m.webp"><img src="assets/img/home-dawn.webp" alt="" loading="lazy"></picture></div>
+      <div class="home-print" data-sc-cue="0 1 0 0.08"><figure class="print"><img src="assets/img/home-walk-m.webp" width="1000" height="667" alt="Five men on the beach with their packs on, one carrying the Big Stick, about to walk out of Croajingalong" loading="lazy"><figcaption>Croajingalong, Feb 2026</figcaption></figure></div>
+      <div class="sc-copy home-copy" data-sc-cue="0 1 0 0.08">
+        <p class="step"><b>4</b>of 4</p>
+        <h2 class="sc-display sc-display--md">Integrate.</h2>
+        <p class="sc-body">The journey back is part of it. What you found out there has to come home with you.</p>
+      </div>
+      <div class="sc-copy after" data-sc-cue="0 0.5 0 0.2">
+        <p class="shift-note cap">After the weekend</p>
+        <ol class="after-list">
+          <li><b>It lands late.</b><span>For some it's the drive home. For others, the first week back.</span></li>
+          <li><b>The chat stays open.</b><span>Weeks on, men still post a win, or a hard week. Lean on it.</span></li>
+          <li><b>The practices go home.</b><span>Men tell us they listen for longer, write more, and have the talks they'd been putting off.</span></li>
+        </ol>
+      </div>
+      <div class="sc-copy shift-wrap" data-sc-cue="0.48 1 0.16 0">
+        <p class="shift-note cap">What a weekend is built to do</p>
+        <ol class="shift">
+          <li><span>Arrive</span><b>Nervous. Intimidated. Fear of judgement from men.</b></li>
+          <li><span>On the weekend</span><b>Challenged. Playful. Connected. Safe.</b></li>
+          <li><span>Go home</span><b>Refreshed. Enabled. Purposeful. Reframed.</b></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE INLAY: resolve. flow, last element, holds. -->
+  <section id="register" class="inlay-sec dark" data-sc-act="flow" data-sc-drift="#2C2E24">
+    <div class="inlay" data-sc-in data-sc-stagger="70">
+      <div class="panel spine" aria-hidden="true"><span>Wildly Calm · Four steps · Side A wild · Side B calm</span></div>
+      <div class="panel tracks">
+        <h2>The four steps</h2>
+        <p class="side">Side A: Wild</p>
+        <ol>
+          <li><a href="#hard"><span>A1</span>Go through something hard</a></li>
+          <li><a href="#camp"><span>A2</span>Build a safe space</a></li>
+        </ol>
+        <p class="side">Side B: Calm</p>
+        <ol>
+          <li><a href="#fire"><span>B1</span>Expand within that space</a></li>
+          <li><a href="#integrate"><span>B2</span>Integrate</a></li>
+        </ol>
+        <h3 id="proof">Where we've been</h3>
+        <ul>
+          <li><a href="retreats/broughton-island.html"><span>03.25</span>Broughton Island</a></li>
+          <li><a href="retreats/camp-bunya.html"><span>10.25</span>Camp Bunya</a></li>
+          <li><a href="retreats/croajingalong.html"><span>02.26</span>Croajingalong</a></li>
+          <li><a href="retreats/the-snowies.html"><span>09.26</span>The Snowies</a></li>
+          <li><a href="retreats/barrington-river.html"><span>12.26</span>Barrington River</a></li>
+        </ul>
+      </div>
+      <div class="panel facts">
+        <h2>The next retreat</h2>
+        <p class="tag">Hike | Connect | Express</p>
+        <dl>
+          <dt>When</dt><dd>Dates coming soon</dd>
+          <dt>Where</dt><dd>Somewhere wild, announced with the dates</dd>
+          <dt>What</dt><dd>Something hard out in Australian nature, a camp built together, the fire, and the journey back</dd>
+          <dt>Who</dt><dd>Active, adventurous men in their 20s and 30s. Small groups, on purpose.</dd>
+        </dl>
+        <details><summary>Do I need to be fit or outdoorsy?</summary><p>No. You don't need to be good at talking about feelings either. You just need to turn up.</p></details>
+        <details><summary>Is this therapy?</summary><p>No. It's peers, not counsellors. If you need more support, we'll help you find it.</p></details>
+        <p class="peers"><b>Peers, not counsellors.</b> Wildly Calm is run by three mates, Lockie Ranson, Kieran Maguire and Sam Davis. None of us is a therapist and we don't pretend to be. Just men who have sat in the circle ourselves and now help hold it.</p>
+      </div>
+      <div class="panel cta-panel">
+        <img src="assets/img/wc-logo-01.png" width="519" height="163" alt="">
+        <h2>{{CTA_TITLE}}</h2>
+        <p>{{CTA_NOTE}}</p>
+        <a class="btn" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+        <p class="small" style="margin-top:1.2rem">Or email <a href="mailto:wildlycalmretreats@gmail.com">wildlycalmretreats@gmail.com</a></p>
+      </div>
+    </div>
+    <aside class="help" aria-label="Support lines">
+      <b>Need to talk to someone now?</b>
+      <span>Lifeline 13 11 14 · MensLine Australia 1300 78 99 78 · Emergency 000</span>
+      <span>Free and open 24/7. A weekend away is no substitute for them.</span>
+    </aside>
+    <footer class="foot">
+      Wildly Calm · Sydney, NSW · ABN 11 518 768 964 · <a href="blog/">Blog</a> · <a href="https://www.instagram.com/wildlycalmretreats/" target="_blank" rel="noopener">@wildlycalmretreats</a><br>
+      Brand by Rosie. Wildly Calm is a NSW not-for-profit incorporated association.
+    </footer>
+  </section>
+
+</main>
+
+
+<script src="scrollcraft.js"></script>
 <script>
-
-// Contour lines, like the swirl on the brand guide cover. Drawn once.
+ScrollCraft.mount(document.body);
 (function () {
-  var c = document.getElementById('topo'); if (!c || !c.getContext) return;
-  var ctx = c.getContext('2d'), W = c.width, cx = W * 0.5, cy = W * 0.5;
-  ctx.strokeStyle = '#EEEAE1'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  var ph = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28];
-  for (var k = 0; k < 9; k++) {
-    var base = 38 + k * 36; ctx.lineWidth = 9 - k * 0.45; ctx.beginPath();
-    for (var a = 0; a <= 6.2832 + 0.05; a += 0.05) {
-      var r = base * (1 + 0.11 * Math.sin(3 * a + ph[0] + k * 0.25) + 0.07 * Math.sin(5 * a + ph[1] - k * 0.2) + 0.04 * Math.sin(2 * a + ph[2]));
-      var x = cx + r * Math.cos(a), y = cy + r * 0.86 * Math.sin(a);
-      if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var clamp = function (v, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, v)); };
+  var smooth = function (t) { t = clamp(t); return t * t * (3 - 2 * t); };
+  var P = function (el) { return parseFloat(el.style.getPropertyValue('--sc-p')) || 0; };
+  // the engine's cue curve, for layers that fade with a cue but must not be one (scrims under copy)
+  var cueVis = function (p, from, to, rIn, rOut) {
+    var win = Math.max(to - from, 0.001), inEnd = from + win * rIn, outStart = to - win * rOut;
+    if (p < inEnd) return smooth((p - from) / Math.max(inEnd - from, 0.001));
+    if (p <= outStart) return 1;
+    return smooth(1 - (p - outStart) / Math.max(to - outStart, 0.001));
+  };
+
+  /* ---- the sheet: one image on a canvas, a grease-pencil ring, a loupe, and the push into the ringed frame ---- */
+  var top = document.getElementById('top'), stage = top.querySelector('[data-sc-stage]');
+  var cv = top.querySelector('.sheet-cv'), ctx = cv.getContext('2d'), slot = top.querySelector('.sheet-slot');
+  var push = top.querySelector('.pushin'), loupe = top.querySelector('.loupe'), tailScrim = top.querySelector('.tail-scrim'), label = top.querySelector('.label');
+  var FRAMES = 537, RING = 210;                       // frame 210: packs on at the trailhead, Croajingalong
+  var ROW = 1.033;                                    // a row of film is .953 of a frame tall, plus a .08 gap
+  var narrowMq = matchMedia('(max-width: 860px)');
+  var LAY = { wide: { src: 'assets/sheet/sheet-wide.webp', per: 27 }, tall: { src: 'assets/sheet/sheet-tall.webp', per: 22 } };
+  var V = null, img = null, G = null, drawn = '';
+  var ringPath = new Path2D('M58 6 C30 2 6 14 5 34 C4 54 28 66 52 64 C78 62 96 48 95 30 C94 14 76 4 54 5 C44 6 36 9 31 12');
+  function pick() {
+    var v = narrowMq.matches ? LAY.tall : LAY.wide;
+    if (v === V) return;
+    V = v; img = null; drawn = '';
+    var im = new Image(); im.decoding = 'async';
+    im.onload = function () { if (V === v) { img = im; drawn = ''; } };
+    im.src = v.src;
   }
-})();
+  function measure() {
+    pick();
+    var s = stage.getBoundingClientRect(), b = slot.getBoundingClientRect();
+    var vw = s.width, vh = s.height, rows = Math.ceil(FRAMES / V.per);
+    var aw = V.per, ah = rows * 0.953 + (rows - 1) * 0.08;             // the sheet, in frame widths
+    var u = Math.min(b.width / aw, b.height / ah);                      // one frame width, in px
+    var w0 = aw * u, h0 = ah * u, x0 = b.left - s.left + (b.width - w0) / 2, y0 = b.top - s.top + (b.height - h0) / 2;
+    var col = RING % V.per, row = Math.floor(RING / V.per);
+    var fw = u * 0.95, fh = fw * 2 / 3, fx = x0 + (col + 0.025) * u, fy = y0 + (row * ROW + 0.16) * u;   // the ringed frame's picture
+    var W = Math.max(vw, vh * 1.5), H = W / 1.5;                        // the same picture, covering the stage
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    G = { vw: vw, vh: vh, u: u, x0: x0, y0: y0, w0: w0, h0: h0, fx: fx, fy: fy, fw: fw, fh: fh, W: W, H: H, dpr: dpr,
+          S: Math.max(vw / fw, vh / fh), rx: x0 + (col - 0.55) * u, ry: y0 + (row * ROW - 0.42) * u };
+    cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+    push.style.width = W + 'px'; push.style.height = H + 'px';
+    push.style.marginLeft = (-W / 2) + 'px'; push.style.marginTop = (-H / 2) + 'px';
+    drawn = '';
+  }
+  function drawSheet(tx, ty, s, covered) {
+    var d = G.dpr; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, G.vw, G.vh);
+    if (!img || covered) return;
+    var dx = tx + s * G.x0, dy = ty + s * G.y0, dw = s * G.w0, dh = s * G.h0;
+    var ax = Math.max(dx, 0), ay = Math.max(dy, 0), bx = Math.min(dx + dw, G.vw), by = Math.min(dy + dh, G.vh);
+    if (bx > ax && by > ay) {
+      var kx = img.naturalWidth / dw, ky = img.naturalHeight / dh;
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      if (s < 1.6) { ctx.shadowColor = 'rgba(48, 38, 26, ' + (0.24 * (1 - (s - 1) / 0.6)).toFixed(3) + ')'; ctx.shadowBlur = 12 * d; ctx.shadowOffsetY = 6 * d; }
+      // only the part of the sheet that is on screen is sampled, so a deep zoom costs the same as the rest state
+      ctx.drawImage(img, (ax - dx) * kx, (ay - dy) * ky, (bx - ax) * kx, (by - ay) * ky, ax, ay, bx - ax, by - ay);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    }
+    // the grease-pencil ring, in the sheet's own space so it grows with the frame it circles
+    var m = new DOMMatrix([s * 2.1 * G.u / 100, 0, 0, s * 1.8 * G.u / 70, tx + s * G.rx, ty + s * G.ry]);
+    var ring = new Path2D(); ring.addPath(ringPath, m);
+    ctx.lineWidth = 2.6 * Math.min(Math.sqrt(s), 2.4); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(181, 83, 42, 0.92)'; ctx.stroke(ring);
+  }
+  function sheetFrame() {
+    if (!G) return;
+    var p = P(top);
+    tailScrim.style.opacity = cueVis(p, 0.5, 1, 0.14, 0).toFixed(3);   // fades with the tail copy
+    var t = reduce ? 0 : smooth((p - 0.13) / 0.42);
+    label.inert = p > 0.26;                                           // the faded title card must not take focus
+    var key = t.toFixed(5) + (img ? 1 : 0);
+    if (reduce) {
+      // no zoom: the trailhead frame cross-dissolves in over the sheet
+      push.style.transform = 'none';
+      push.style.opacity = smooth((p - 0.26) / 0.26).toFixed(3);
+      if (key !== drawn) { drawn = key; drawSheet(0, 0, 1, false); }
+      return;
+    }
+    var s = Math.pow(G.S, t), u = (s - 1) / (G.S - 1);
+    var cx = G.fx + G.fw / 2, cy = G.fy + G.fh / 2;
+    var nx = cx + (G.vw / 2 - cx) * u, ny = cy + (G.vh / 2 - cy) * u;   // where the frame's centre is now
+    var tx = nx - s * cx, ty = ny - s * cy;
+    var k = s * G.fw / G.W;                                            // the photograph, scaled to the frame's current size
+    var left = nx - (G.W * k) / 2, topY = ny - (G.H * k) / 2;
+    var restL = (G.vw - G.W) / 2, restT = (G.vh - G.H) / 2;
+    push.style.transform = 'translate3d(' + (left - restL).toFixed(2) + 'px,' + (topY - restT).toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
+    var po = smooth((k - 0.05) / 0.16);
+    push.style.opacity = po.toFixed(3);
+    // once the photograph covers the stage there is nothing of the sheet left to draw
+    var covered = po > 0.999 && left <= 0.5 && topY <= 0.5 && left + G.W * k >= G.vw - 0.5 && topY + G.H * k >= G.vh - 0.5;
+    if (key !== drawn) { drawn = key; drawSheet(tx, ty, s, covered); }
+    if (t > 0.002) loupe.classList.remove('on');
+  }
 
-(function () {
-  // Step aside while the hero or the tickets card is on screen.
-  var fl = document.getElementById('float');
-  if (!('IntersectionObserver' in window)) return;
-  var seen = new Set();
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
-    fl.classList.toggle('away', seen.size > 0);
-  }, { threshold: 0.25 });
-  io.observe(document.getElementById('top')); io.observe(document.getElementById('register'));
+  // the loupe: on a pointer, it follows you over the sheet and shows the frame under it
+  if (fine && !reduce) {
+    var lx = 0, ly = 0, tx2 = 0, ty2 = 0, live = false;
+    var loupeOff = function () { loupe.classList.remove('on'); live = false; };
+    stage.addEventListener('pointermove', function (e) {
+      if (!G || !img || P(top) > 0.12) return loupeOff();
+      var s = stage.getBoundingClientRect(), px = e.clientX - s.left, py = e.clientY - s.top;
+      var col = Math.floor((px - G.x0) / G.u), row = Math.floor((py - G.y0) / (ROW * G.u)), i = row * V.per + col;
+      if (col < 0 || col >= V.per || row < 0 || i >= FRAMES) return loupeOff();
+      tx2 = px - 84; ty2 = py - 84;
+      if (!live) { lx = tx2; ly = ty2; live = true; }
+      var M = 150 / (0.95 * G.u);                                        // the picture is 150px wide under the glass
+      loupe.style.backgroundImage = 'url(' + V.src + ')';
+      loupe.style.backgroundSize = (G.w0 * M).toFixed(1) + 'px ' + (G.h0 * M).toFixed(1) + 'px';
+      loupe.style.backgroundPosition = (9 - (col + 0.025) * G.u * M).toFixed(1) + 'px ' + (34 - (row * ROW + 0.16) * G.u * M).toFixed(1) + 'px';
+      loupe.classList.add('on');
+    });
+    stage.addEventListener('pointerleave', loupeOff);
+    (function follow() {
+      lx += (tx2 - lx) * 0.22; ly += (ty2 - ly) * 0.22;
+      loupe.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0)';
+      requestAnimationFrame(follow);
+    })();
+  }
+
+  /* ---- step 3 · the fire: the ring turns, the stick passes, embers rise ---- */
+  var fire = document.getElementById('fire'), ringEl = fire.querySelector('.ring');
+  var quotes = [].slice.call(fire.querySelectorAll('.q')), stick = fire.querySelector('.stick');
+  var N = quotes.length, TAU = Math.PI * 2;
+  var glow = fire.querySelector('.fire-glow'), canvas = fire.querySelector('.embers'), cx2d = canvas.getContext('2d');
+  var pool = fire.querySelector('.fire-pool'), intro = fire.querySelector('.fire-intro'), note = fire.querySelector('.fire-note');
+  var R = { rx: 0, ry: 0 }, narrow = false;
+  function sizeRing() {
+    var w = innerWidth, h = innerHeight;
+    R.rx = Math.min(w * 0.36, 560); R.ry = Math.min(h * 0.29, 250);
+    narrow = w < 861;
+    if (narrow) { R.rx = w * 0.30; R.ry = h * 0.25; }
+    pool.style.top = (intro.offsetTop - 40) + 'px'; pool.style.height = (intro.offsetHeight + 80) + 'px';
+    pool.style.width = (intro.offsetWidth + 112) + 'px';
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr);
+    cx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function ringFrame() {
+    var p = P(fire);
+    pool.style.opacity = cueVis(p, 0, 0.16, 0, 0.3).toFixed(3);            // fades with the intro
+    ringEl.style.opacity = smooth((p - 0.05) / 0.1).toFixed(3);
+    note.style.opacity = ringEl.style.opacity;                          // the attribution arrives with the words
+    var a = clamp((p - 0.12) / 0.78), k = a * (N - 1), i = Math.min(Math.floor(k), N - 2), f = k - i;
+    // phones: a quicker turn, so two quotes share the front of a narrow ring only briefly
+    var turn = narrow ? smooth((f - 0.38) / 0.24) : smooth((f - 0.28) / 0.44), pos = (a >= 1 ? N - 1 : i + turn);
+    var base = Math.PI / 2 - pos * TAU / N;
+    for (var j = 0; j < N; j++) {
+      var q = quotes[j];
+      if (reduce) {
+        // no turning: each man's words arrive in the same place, one at a time
+        var on = Math.abs(pos - j) < 0.5 ? 1 : 0;               // one at a time, never two superimposed
+        q.style.transform = 'translate(-50%, ' + (R.ry * 0.55) + 'px)';
+        q.style.opacity = on.toFixed(3);
+        q.setAttribute('aria-hidden', on < 0.5 ? 'true' : 'false');
+        continue;
+      }
+      var th = base + j * TAU / N, x = Math.cos(th) * R.rx, y = Math.sin(th) * R.ry;
+      var d = (Math.sin(th) + 1) / 2;                        // 1 = facing you, 0 = across the fire
+      // on a phone the side seats overlap whoever is talking, so they fade much harder
+      var sc = 0.46 + 0.54 * d, op = narrow ? 0.04 + 0.96 * Math.pow(d, 14) : 0.07 + 0.93 * Math.pow(d, 5);
+      q.style.transform = 'translate(-50%, -50%) translate3d(' + x.toFixed(1) + 'px,' + (y + R.ry * 0.12).toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
+      q.style.opacity = op.toFixed(3);
+      q.style.zIndex = d > 0.5 ? 6 : 1;
+      q.setAttribute('aria-hidden', d < 0.92 ? 'true' : 'false');
+    }
+    // the talking stick sits in front of whoever has the floor, and swings across as it passes
+    var swing = Math.sin(Math.PI * turn) * (a >= 1 ? 0 : 1);
+    var front = quotes[Math.round(pos) % N], below = R.ry * 1.12 + (front ? front.offsetHeight / 2 : 60) + 14;
+    stick.style.transform = 'translate3d(' + (-110 + swing * R.rx * 0.5).toFixed(1) + 'px,' + (below - swing * 22).toFixed(1) + 'px,0) rotate(' + (-6 + swing * 14).toFixed(2) + 'deg)';
+    stick.style.opacity = reduce ? '0' : ringEl.style.opacity;
+  }
+  var embers = [];
+  function ember() { return { x: (Math.random() - 0.5) * 120, y: 0, vx: (Math.random() - 0.5) * 0.4, vy: -(0.5 + Math.random() * 1.3), life: 0, max: 90 + Math.random() * 120, r: 0.7 + Math.random() * 1.6, ph: Math.random() * 6 }; }
+  function fireTick(now) {
+    var r = fire.getBoundingClientRect(), onScreen = r.bottom > 0 && r.top < innerHeight;
+    if (!onScreen) return;
+    glow.style.opacity = (0.72 + 0.16 * Math.sin(now / 170) + 0.1 * Math.sin(now / 67 + 1.3)).toFixed(3);
+    glow.style.transform = 'scale(' + (1 + 0.02 * Math.sin(now / 230)).toFixed(4) + ')';
+    if (reduce) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight, ox = w / 2, oy = h * 0.42;
+    cx2d.clearRect(0, 0, w, h);
+    if (embers.length < 70 && Math.random() < 0.6) embers.push(ember());
+    for (var e = embers.length - 1; e >= 0; e--) {
+      var m = embers[e]; m.life++; m.x += m.vx + Math.sin(now / 400 + m.ph) * 0.35; m.y += m.vy;
+      if (m.life > m.max) { embers.splice(e, 1); continue; }
+      var al = Math.sin(Math.PI * m.life / m.max);
+      cx2d.fillStyle = 'hsla(' + (24 + m.ph * 3) + ',100%,' + (58 + 10 * al) + '%,' + (0.85 * al).toFixed(3) + ')';
+      cx2d.beginPath(); cx2d.arc(ox + m.x, oy + m.y, m.r, 0, TAU); cx2d.fill();
+    }
+  }
+
+  /* ---- step 4 · integrate: arrive, on the weekend, go home, lit one after the other ---- */
+  var integ = document.getElementById('integrate'), shifts = [].slice.call(integ.querySelectorAll('.shift li')), phase = -2;
+  function shiftFrame() {
+    var p = P(integ), ph = reduce ? 3 : p < 0.56 ? -1 : p < 0.7 ? 0 : p < 0.84 ? 1 : 2;
+    var late = p > 0.44; if (late !== integ.classList.contains('is-shift')) integ.classList.toggle('is-shift', late);
+    if (ph === phase) return; phase = ph;
+    shifts.forEach(function (li, i) { li.classList.toggle('on', ph === 3 || i === ph); li.classList.toggle('past', ph !== 3 && i === 0 && ph > 0); });
+  }
+
+  /* ---- the deck: reels, tape, side A to side B, where you are, the tracklist ---- */
+  var deck = document.querySelector('.deck'), btn = deck.querySelector('.deck-btn'), list = document.getElementById('tracklist');
+  var reelL = deck.querySelector('.reel-l'), reelR = deck.querySelector('.reel-r'), tapeL = deck.querySelector('.tape-l'), tapeR = deck.querySelector('.tape-r');
+  var letter = deck.querySelector('.side-letter'), word = deck.querySelector('.side-word'), sideLbl = deck.querySelector('.deck-side'), trackLbl = deck.querySelector('.deck-track');
+  var tracks = [['top', 'The sheet'], ['method', 'The four steps'], ['hard', '1 of 4 · Something hard'], ['camp', '2 of 4 · A safe space'],
+                ['dusk', 'Turn the tape over'], ['fire', '3 of 4 · Expand within it'], ['integrate', '4 of 4 · Integrate'], ['register', '{{CTA_LABEL}}']];
+  var FLIP = 4;                                                       // dusk: from here on it is side B
+  var secs = tracks.map(function (t) { return document.getElementById(t[0]); }), reg = document.getElementById('register');
+  var side = 'A', cur = -1;
+  function setSide(s) {
+    if (s === side) return; side = s;
+    var swap = function () { letter.textContent = s; word.textContent = s === 'A' ? 'wild' : 'calm'; sideLbl.textContent = 'Side ' + s + (s === 'A' ? ' · wild' : ' · calm'); };
+    var svg = btn.querySelector('svg');
+    if (reduce || !svg.animate) { swap(); return; }
+    svg.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.04)' }], { duration: 130, easing: 'cubic-bezier(0.23,1,0.32,1)' }).onfinish = function () {
+      swap(); svg.animate([{ transform: 'scaleX(0.04)' }, { transform: 'scaleX(1)' }], { duration: 150, easing: 'cubic-bezier(0.23,1,0.32,1)' });
+    };
+  }
+  function deckFrame() {
+    var max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? clamp(scrollY / max) : 0;
+    var ang = reduce ? 0 : scrollY * 0.35;
+    reelL.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)'; reelR.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
+    tapeL.style.transform = 'scale(' + (1 - 0.5 * f).toFixed(3) + ')'; tapeR.style.transform = 'scale(' + (0.5 + 0.5 * f).toFixed(3) + ')';
+    // at the top of a wide screen the title card has Register on it, so the deck waits for the card to go
+    var early = P(top) < 0.3 && scrollY < innerHeight;
+    if (early !== deck.classList.contains('is-early')) { deck.classList.toggle('is-early', early); if (early) close(); }
+    // at the inlay the tape has run: the card on screen is the cassette's own, so the deck steps aside
+    var tuck = reg.getBoundingClientRect().top < innerHeight * 0.6;
+    if (tuck !== deck.classList.contains('is-tucked')) { deck.classList.toggle('is-tucked', tuck); if (tuck) close(); }
+    var idx = 0;
+    for (var s = 0; s < secs.length; s++) if (secs[s] && secs[s].getBoundingClientRect().top <= innerHeight * 0.5) idx = s;
+    if (idx !== cur) {
+      cur = idx; trackLbl.textContent = tracks[idx][1];
+      list.querySelectorAll('a[data-t]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-t') === tracks[idx][0] ? 'true' : 'false'); });
+      setSide(idx >= FLIP ? 'B' : 'A');
+    }
+  }
+  function close() { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) { var open = list.hidden; list.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && e.detail === 0) { var first = list.querySelector('a'); if (first) first.focus(); } });   // keyboard open: straight into the list
+  list.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { close(); btn.focus(); } });
+  document.addEventListener('pointerdown', function (e) { if (!list.hidden && !deck.contains(e.target)) close(); });
+
+  function layout() { measure(); sizeRing(); }
+  addEventListener('resize', layout);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+  layout();
+  (function loop(now) { sheetFrame(); ringFrame(); fireTick(now || 0); shiftFrame(); deckFrame(); requestAnimationFrame(loop); })();
 })();
 </script>
 </body>

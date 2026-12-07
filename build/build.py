@@ -1,5 +1,7 @@
 import re,sys,os
 here=os.path.dirname(os.path.abspath(__file__)); root=os.path.dirname(here)
+# page.html is the ScrollCraft home page (Dec 2026). It loads scrollcraft.css, scrollcraft.js and assets/ from the
+# site root; the torn-paper edges are inlined here. The page it replaced is page-v4-grid.html.
 s=open(f'{here}/page.html').read().replace('/*BASE*/',open(f'{here}/base.css').read()).replace('/*TORN*/',open(f'{here}/torn.css').read())
 import json
 cfg=json.load(open(f'{here}/config.json'))
@@ -7,6 +9,7 @@ t=cfg.get('tickets_url','').strip()
 cta={'CTA_URL': t or 'https://www.instagram.com/wildlycalmretreats/',
      'CTA_LABEL': 'Get tickets' if t else 'Register interest',
      'CTA_SHORT': 'Tickets' if t else 'Register',
+     'CTA_SHORT_REST': '' if t else ' interest',
      'CTA_TITLE': 'Tickets' if t else 'Register your interest',
      'CTA_NOTE': 'Tickets are on Humanitix.' if t else "The next dates aren't set yet. Message us on Instagram and we'll send you the dates, the price and the ticket link as soon as they're live."}
 for k,v in cta.items(): s=s.replace('{{'+k+'}}',v)

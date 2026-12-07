@@ -90,7 +90,7 @@ def llms(retreats, posts=()):
         '- Contact: Instagram @wildlycalmretreats or wildlycalmretreats@gmail.com.',
         '- Need to talk to someone now: Lifeline 13 11 14, MensLine Australia 1300 78 99 78, emergency 000.', '',
         '## Pages', '',
-        f'- [Wildly Calm]({SITE}/): what a weekend looks like, past retreats, the guiding principles and how to register for the next retreat.',
+        f'- [Wildly Calm]({SITE}/): the four steps every weekend follows, past retreats and how to register for the next retreat.',
         f"- [Barrington River Men's Retreat]({SITE}/retreats/barrington-river.html): canoeing the Barrington River, 4 to 6 December 2026.",
     ]
     for r in retreats:
