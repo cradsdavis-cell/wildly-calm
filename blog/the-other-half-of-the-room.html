@@ -181,6 +181,9 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 /* footer */
 footer{padding-block:var(--s-7) var(--s-8);font-size:var(--fs-small)}
 footer img{width:132px}
+footer .ro-badge{display:inline-flex;align-items:center;gap:.55em;padding:.5em 1em;border:1px solid rgba(31,30,27,.22);border-radius:999px;color:var(--ink);font-size:var(--fs-label);font-weight:600;letter-spacing:.02em;text-decoration:none}
+footer .ro-badge:hover{border-color:var(--rust)}
+footer .ro-badge img{width:12px;height:18px}
 
 @media (max-width:560px){
   .top .wrap{padding-block:var(--s-2)}
@@ -370,6 +373,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-5)}
   <img src="../img/wc-logo-01.png" alt="Wildly Calm" width="519" height="163">
   <div><b>Need to talk to someone now?</b><br>Lifeline 13 11 14 · MensLine Australia 1300 78 99 78 · Emergency 000</div>
   <p class="small" style="flex-basis:100%">Wildly Calm · Sydney, NSW · <a href="https://www.instagram.com/wildlycalmretreats/" rel="noopener">@wildlycalmretreats</a></p>
+  <a class="ro-badge" href="https://restlessoptimism.com/websites" rel="noopener"><img src="../img/ro-leaf-mark.svg" alt="" width="12" height="18">Website by Restless Optimism</a>
 </footer>
 </body>
 </html>

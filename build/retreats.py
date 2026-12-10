@@ -275,6 +275,7 @@ def footer():
   <img src="../img/wc-logo-01.png" alt="Wildly Calm" width="519" height="163">
   <div><b>Need to talk to someone now?</b><br>Lifeline 13 11 14 · MensLine Australia 1300 78 99 78 · Emergency 000</div>
   <p class="small" style="flex-basis:100%">Wildly Calm · Sydney, NSW · <a href="https://www.instagram.com/wildlycalmretreats/" rel="noopener">@wildlycalmretreats</a></p>
+  <a class="ro-badge" href="https://restlessoptimism.com/websites" rel="noopener"><img src="../img/ro-leaf-mark.svg" alt="" width="12" height="18">Website by Restless Optimism</a>
 </footer>
 </body>
 </html>

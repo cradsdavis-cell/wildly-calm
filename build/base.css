@@ -112,6 +112,9 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
 /* footer */
 footer{padding-block:var(--s-7) var(--s-8);font-size:var(--fs-small)}
 footer img{width:132px}
+footer .ro-badge{display:inline-flex;align-items:center;gap:.55em;padding:.5em 1em;border:1px solid rgba(31,30,27,.22);border-radius:999px;color:var(--ink);font-size:var(--fs-label);font-weight:600;letter-spacing:.02em;text-decoration:none}
+footer .ro-badge:hover{border-color:var(--rust)}
+footer .ro-badge img{width:12px;height:18px}
 
 @media (max-width:560px){
   .top .wrap{padding-block:var(--s-2)}

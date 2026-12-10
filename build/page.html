@@ -272,6 +272,9 @@
   .help b { color: var(--cream); }
   .foot { max-width: 82rem; margin: 1.6rem auto 0; font-size: var(--sc-t-xs); color: #A79D8C; line-height: 1.8; }
   .foot a { color: inherit; text-underline-offset: 3px; }
+  .foot .ro-badge { display: inline-flex; align-items: center; gap: .55em; margin-top: .9rem; padding: .4em .95em; border: 1px solid hsl(38 12% 60% / .4); border-radius: 999px; font-weight: 600; letter-spacing: .02em; text-decoration: none; }
+  .foot .ro-badge:hover { border-color: #A79D8C; }
+  .foot .ro-badge img { width: 12px; height: 18px; filter: brightness(0) invert(.72); }
 
   /* ---------------------------------------------------- the deck: cassette nav, where you are, and Register, all the way down -- */
   .deck { position: fixed; left: 18px; bottom: 18px; z-index: 70; transition: transform .5s var(--sc-ease-out), opacity .5s, visibility 0s 0s; }
@@ -662,7 +665,8 @@
     </aside>
     <footer class="foot">
       Wildly Calm · Sydney, NSW · ABN 11 518 768 964 · <a href="blog/">Blog</a> · <a href="https://www.instagram.com/wildlycalmretreats/" target="_blank" rel="noopener">@wildlycalmretreats</a><br>
-      Brand by Rosie. Wildly Calm is a NSW not-for-profit incorporated association.
+      Brand by Rosie. Wildly Calm is a NSW not-for-profit incorporated association.<br>
+      <a class="ro-badge" href="https://restlessoptimism.com/websites" target="_blank" rel="noopener"><img src="img/ro-leaf-mark.svg" alt="" width="12" height="18">Website by Restless Optimism</a>
     </footer>
   </section>
 
