@@ -136,7 +136,7 @@ RETREATS = [
         quote=None,
         photos=[
             ('tent-barrington.jpg', 'Barrington River - Men\'s Retreat', 'Men resting in the shade of a big white stretch tent on the grass'),
-            ('canoes-barrington.jpg', 'On the water', 'Two canoes heading downriver between green banks, paddlers in yellow helmets'),
+            ('canoes-barrington.jpg', 'On the water', 'Two canoes on the river between green banks, paddlers in yellow helmets'),
             ('grin-barrington.jpg', 'After the rapids', 'A paddler in a helmet and life jacket grinning after the rapids'),
             ('late-light-barrington.jpg', 'Late light', 'A canoe small on the river under tall trees in late light'),
             ('guitar-barrington.jpg', 'Under the tarp', 'A man playing guitar under a green tarp at camp'),
