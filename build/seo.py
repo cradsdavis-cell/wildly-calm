@@ -8,11 +8,27 @@ import json
 SITE = 'https://wildlycalm.org'
 INSTAGRAM = 'https://www.instagram.com/wildlycalmretreats/'
 ORG_ID = SITE + '/#org'
+# The ABN register entry (public, loads, names "Wildly Calm Incorporated"). It tells search
+# engines and AI answers this is the Sydney men's retreats, not the other "Wildly Calm"s online.
+ABR = 'https://abr.business.gov.au/ABN/View?id=11518768964'
+
+# Founders. Only Sam has a public profile page with its own schema.org Person node
+# (restlessoptimism.com, whose Person lists memberOf Wildly Calm), so only Sam gets an @id.
+# Never add a profile URL here that hasn't been checked to load and to be this person.
+SAM = {'@type': 'Person', '@id': 'https://restlessoptimism.com/#sam-davis', 'name': 'Sam Davis',
+       'url': 'https://restlessoptimism.com/about'}
+PEOPLE = {'Sam Davis': SAM}
+
+
+def person(name):
+    return PEOPLE.get(name, {'@type': 'Person', 'name': name})
+
 
 ORG = {
     '@type': 'NGO',
     '@id': ORG_ID,
     'name': 'Wildly Calm',
+    'legalName': 'Wildly Calm Incorporated',
     'url': SITE + '/',
     'logo': SITE + '/img/wc-logo-01.png',
     'image': SITE + '/img/hero-beach-croajingalong.jpg',
@@ -22,9 +38,9 @@ ORG = {
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Sydney', 'addressRegion': 'NSW', 'addressCountry': 'AU'},
     'areaServed': {'@type': 'State', 'name': 'New South Wales'},
     'foundingDate': '2025',
-    'founder': [{'@type': 'Person', 'name': n} for n in ('Lockie Ranson', 'Kieran Maguire', 'Sam Davis')],
+    'founder': [person(n) for n in ('Lockie Ranson', 'Kieran Maguire', 'Sam Davis')],
     'taxID': '11 518 768 964',
-    'sameAs': [INSTAGRAM],
+    'sameAs': [INSTAGRAM, ABR],
 }
 
 NEXT_EVENT = {
@@ -91,10 +107,13 @@ def llms(retreats, posts=()):
         '- Need to talk to someone now: Lifeline 13 11 14, MensLine Australia 1300 78 99 78, emergency 000.', '',
         '## Pages', '',
         f'- [Wildly Calm]({SITE}/): the four steps every weekend follows, past retreats and how to register for the next retreat.',
-        f"- [Barrington River Men's Retreat]({SITE}/retreats/barrington-river.html): canoeing the Barrington River, 4 to 6 December 2026.",
+        '', '## Past retreats', '',
     ]
+    # Every retreat listed here has happened. Barrington stayed under "Pages" with only its
+    # dates until Dec 2026, and AI answers then quoted it as the upcoming retreat after it ran.
     for r in retreats:
         lines.append(f"- [{r['name']}, {r['when']}]({SITE}/retreats/{r['slug']}.html): {r['seo_desc']}")
+    lines.append(f"- [Barrington River, December 2026]({SITE}/retreats/barrington-river.html): three days canoeing the Barrington River, NSW, 4 to 6 December 2026. The most recent retreat; the next one's dates aren't set yet.")
     if posts:
         lines += ['', '## Blog', '', f'- [Blog]({SITE}/blog/): writing from the people behind Wildly Calm.']
         for p in posts:

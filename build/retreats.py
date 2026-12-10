@@ -349,8 +349,10 @@ def page(r):
 def barrington():
     path = '/retreats/barrington-river.html'
     tickets = json.load(open(os.path.join(HERE, 'config.json'))).get('tickets_url', '').strip()
-    out = [head("Barrington River Men's Retreat, 4 to 6 Dec 2026 · Wildly Calm",
-                'Three days canoeing the Barrington River, NSW, Friday 4 to Sunday 6 December 2026. Camping, fire and the circle. Men in their 20s and 30s, small group.',
+    # Past tense since the retreat ran (4 to 6 Dec 2026): search snippets and AI answers read the
+    # title and description, and quoted the old dated title as the next retreat.
+    out = [head("Barrington River Men's Canoe Retreat, December 2026 · Wildly Calm",
+                "December 2026: three days canoeing the Barrington River, NSW, camping by the water, fire at night and the circle. Men in their 20s and 30s. The next retreat's dates aren't set yet.",
                 'river-bunya-wide.jpg', path, [breadcrumbs("Barrington River Men's Retreat", path), event(tickets)])]
     out.append(f'''<div class="hero" style="--pos:50% 92%;--pos-m:44% 84%">
   <img class="bg" src="../img/river-bunya-wide.jpg" alt="" width="2000" height="1333" fetchpriority="high">

@@ -9,7 +9,7 @@ Add a post: put its photos in img/, add a dict to POSTS (newest first), run buil
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from seo import SITE, ORG_ID, script
+from seo import SITE, ORG_ID, script, person
 from retreats import CSS, e, head, header, footer, torn, gallery
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,7 +63,9 @@ POSTS = [
         card=('ohr-fire.jpg', 1600, 1067),
         # The essay body is HTML copied from the published page; see the note at the top of the file.
         body_file='the-other-half-of-the-room.html',
-        canonical='https://crads-ai.com/writing/the-other-half-of-the-room',
+        # The original moved to restlessoptimism.com on 7 Dec 2026 (crads-ai.com 308s there);
+        # a canonical should name the final URL, not a redirect.
+        canonical='https://restlessoptimism.com/writing/the-other-half-of-the-room',
         first_published='This essay first appeared on <a href="https://crads-ai.com/writing/the-other-half-of-the-room" rel="noopener">crads-ai.com</a> in September 2026.',
     ),
 ]
@@ -138,7 +140,7 @@ def post_page(p):
     graph = [crumbs(('Wildly Calm', '/'), ('Blog', '/blog/'), (p['title'], path)), {
         '@type': 'BlogPosting', 'headline': p['title'], 'description': p['seo_desc'],
         'datePublished': p['date'], 'image': SITE + '/img/' + p['hero'], 'url': SITE + path,
-        'author': {'@type': 'Person', 'name': p['author']}, 'publisher': {'@id': ORG_ID},
+        'author': person(p['author']), 'publisher': {'@id': ORG_ID},
         'inLanguage': 'en-AU'}]
     if p.get('canonical'):
         graph[1]['mainEntityOfPage'] = p['canonical']
