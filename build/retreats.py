@@ -114,6 +114,37 @@ RETREATS = [
             ('landscape-snowies.jpg', 'Cloud on the tops', 'Cloud rolling over a snowy ridge'),
         ],
     ),
+    # Facts from the guest pack and the 9 Dec 2026 debrief minutes; formats only, no one man's moment.
+    # Photos: Hayden's frames already on the home page (tent, guitar, kitchen, the grin), plus frames
+    # with no identifiable face (canoes from behind, late light, mist, stones). event=True keeps the
+    # schema.org Event (a past one, no offers) that this page has carried since October.
+    dict(
+        slug='barrington-river',
+        seo_title="Barrington River Men's Canoe Retreat, NSW",
+        seo_desc='December 2026: three days canoeing the Barrington River near Gloucester, NSW. Battleships on the flat water, a long day through the rapids, bushcraft, and every meal cooked on the fire.', name='Barrington River', when='December 2026', where='near Gloucester, NSW',
+        tag='Three days in canoes',
+        hook='Canoes, one big white tent, and every meal cooked on the fire.',
+        hero='dusk-tent-barrington.jpg', hero_pos='50% 62%', hero_pos_m='70% 62%',
+        event=True,
+        story=[
+            "Three days on the Barrington River, near Gloucester: a private campsite by the water, canoes, and one big white tent.",
+            "Friday was for learning the boats on the flat stretch by camp, then an hour of battleships. On Saturday we took them downstream through the rapids: about eight hours on the river on a 36-degree day, with two guides on the water.",
+            "Back at camp there was bushcraft (making cord from bark fibre, then fire lighting) and a talk from an outdoor-education teacher we'd met clearing branches on the river. Every meal was cooked on the fire.",
+            "Mornings started with meditation and yoga. The nights were the fire and the circle.",
+        ],
+        did=['Canoeing the Barrington River', 'Battleships on the flat water', 'Bushcraft: bark cord and fire lighting', 'Every meal cooked on the fire', 'Morning meditation and yoga'],
+        quote=None,
+        photos=[
+            ('tent-barrington.jpg', 'Barrington River - Men\'s Retreat', 'Men resting in the shade of a big white stretch tent on the grass'),
+            ('canoes-barrington.jpg', 'On the water', 'Two canoes heading downriver between green banks, paddlers in yellow helmets'),
+            ('grin-barrington.jpg', 'After the rapids', 'A paddler in a helmet and life jacket grinning after the rapids'),
+            ('late-light-barrington.jpg', 'Late light', 'A canoe small on the river under tall trees in late light'),
+            ('guitar-barrington.jpg', 'Under the tarp', 'A man playing guitar under a green tarp at camp'),
+            ('kitchen-barrington.jpg', 'Camp kitchen', 'Two men at the camp kitchen table'),
+            ('mist-tent-barrington.jpg', 'Morning mist', 'The white stretch tent in morning mist, a hill behind'),
+            ('stones-barrington.jpg', 'The river at dusk', 'Shallow water running over river stones under trees at dusk'),
+        ],
+    ),
 ]
 
 ORDER = [r['slug'] for r in RETREATS]
@@ -153,7 +184,7 @@ CSS = open(os.path.join(HERE, 'base.css')).read() + """
 /* the caption sits clear of the deepest tear on every side */
 .gal figcaption{padding:10px 14px 18px}
 """ + TORN + """
-.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:var(--s-5)}
+.others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:var(--s-5)}
 .other{text-decoration:none;display:grid;gap:var(--s-2)}
 .other .print{margin:0;transition:transform .3s}
 .other b{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:var(--fs-small);margin-top:var(--s-1)}
@@ -311,7 +342,8 @@ def page(r):
     parts = [r['when']] + ([r['where']] if r['where'] else []) + [r['tag']]
     segs = ' '.join(f'<span class="seg">{"· " if i else ""}{e(x)}</span>' for i, x in enumerate(parts))
     path = f"/retreats/{r['slug']}.html"
-    out = [head(f"{r['seo_title']} · Wildly Calm", r['seo_desc'], r['hero'], path, [breadcrumbs(r['name'], path)])]
+    graph = [breadcrumbs(r['name'], path)] + ([event()] if r.get('event') else [])
+    out = [head(f"{r['seo_title']} · Wildly Calm", r['seo_desc'], r['hero'], path, graph)]
     out.append(f'''<div class="hero" style="--pos:{r['hero_pos']};--pos-m:{r['hero_pos_m']}">
   <img class="bg" src="../img/{r['hero']}" alt="" width="1400" height="933" fetchpriority="high">
   {header()}
@@ -346,57 +378,13 @@ def page(r):
     out.append(footer())
     return '\n'.join(out)
 
-def barrington():
-    path = '/retreats/barrington-river.html'
-    tickets = json.load(open(os.path.join(HERE, 'config.json'))).get('tickets_url', '').strip()
-    # Past tense since the retreat ran (4 to 6 Dec 2026): search snippets and AI answers read the
-    # title and description, and quoted the old dated title as the next retreat.
-    out = [head("Barrington River Men's Canoe Retreat, December 2026 · Wildly Calm",
-                "December 2026: three days canoeing the Barrington River, NSW, camping by the water, fire at night and the circle. Men in their 20s and 30s. The next retreat's dates aren't set yet.",
-                'river-bunya-wide.jpg', path, [breadcrumbs("Barrington River Men's Retreat", path), event(tickets)])]
-    out.append(f'''<div class="hero" style="--pos:50% 92%;--pos-m:44% 84%">
-  <img class="bg" src="../img/river-bunya-wide.jpg" alt="" width="2000" height="1333" fetchpriority="high">
-  {header()}
-  <div class="wrap">
-    <p class="on-photo">December 2026 · Canoe | Connect | Express</p>
-    <h1>Barrington River</h1>
-    <p class="hook">Three days canoeing the Barrington River. Friday 4 to Sunday 6 December 2026.</p>
-  </div>
-</div>''')
-    out.append('''<section class="story"><div class="wrap">
-  <div>
-    <p class="eyebrow">The plan</p>
-    <div class="prose">
-      <p>Three days on the Barrington River in canoes: paddling, camping by the water, fire at night and the circle.</p>
-      <p>Same shape as every Wildly Calm weekend. Something hard first, a space everyone builds together, and then the conversations that usually never happen.</p>
-    </div>
-    <dl class="details" style="margin-top:24px">
-      <dt>When</dt><dd>Friday 4 to Sunday 6 December 2026</dd>
-      <dt>Where</dt><dd>Barrington River, NSW</dd>
-      <dt>What</dt><dd>Canoeing, camping, fire and circle</dd>
-      <dt>Who</dt><dd>Men in their twenties and thirties. Small group, on purpose.</dd>
-    </dl>
-    <div class="faq">
-      <div><b>Do I need to be fit or outdoorsy?</b><p>No. You don't need to be good at talking about feelings either. You just need to turn up.</p></div>
-      <div><b>Is this therapy?</b><p>No. It's peers, not counsellors. If you need more support, we'll help you find it.</p></div>
-    </div>
-  </div>
-  ''' + (f'<aside class="did"><h3>Tickets</h3><p>Tickets are on sale now on Humanitix.</p><a class="btn" href="{e(tickets)}" rel="noopener" style="justify-self:start">Get tickets</a></aside>' if tickets else
-         '<aside class="did"><h3>The next one</h3><p>These dates have passed. The next retreat\'s dates aren\'t set yet: register your interest and we\'ll send them as soon as they are.</p><a class="btn" href="../#register" style="justify-self:start">Register interest</a></aside>') + '''
-</div></section>''')
-    cards = ''.join(f'<a class="other" href="{o["slug"]}.html"><div class="print"><figure class="{torn(i)}"><img src="../img/{o["photos"][0][0]}" alt="" loading="lazy"></figure></div><b>{e(o["name"])}</b><span>{e(o["when"])}</span></a>' for i, o in enumerate(RETREATS[:3]))
-    out.append(f'''<section class="gallery"><div class="wrap"><p class="eyebrow">Before this one</p><h2>Past retreats</h2><div class="others">{cards}</div><p class="more-link" style="margin-top:18px"><a href="the-snowies.html">And the Snowies, September 2026</a></p></div></section>''')
-    out.append(footer())
-    return '\n'.join(out)
-
 if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT, 'retreats'), exist_ok=True)
     for r in RETREATS:
         open(os.path.join(ROOT, 'retreats', r['slug'] + '.html'), 'w').write(page(r))
-    open(os.path.join(ROOT, 'retreats', 'barrington-river.html'), 'w').write(barrington())
-    paths = ['/', '/retreats/barrington-river.html'] + [f"/retreats/{r['slug']}.html" for r in RETREATS]
+    paths = ['/'] + [f"/retreats/{r['slug']}.html" for r in RETREATS]
     import blog
     paths += blog.paths()
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sitemap(paths))
     open(os.path.join(ROOT, 'llms.txt'), 'w').write(llms(RETREATS, blog.POSTS))
-    print('retreat pages:', len(RETREATS) + 1, '· sitemap:', len(paths), 'urls')
+    print('retreat pages:', len(RETREATS), '· sitemap:', len(paths), 'urls')

@@ -111,9 +111,9 @@ def llms(retreats, posts=()):
     ]
     # Every retreat listed here has happened. Barrington stayed under "Pages" with only its
     # dates until Dec 2026, and AI answers then quoted it as the upcoming retreat after it ran.
+    # An upcoming retreat belongs in the "Next retreat" line above, never in this list.
     for r in retreats:
         lines.append(f"- [{r['name']}, {r['when']}]({SITE}/retreats/{r['slug']}.html): {r['seo_desc']}")
-    lines.append(f"- [Barrington River, December 2026]({SITE}/retreats/barrington-river.html): three days canoeing the Barrington River, NSW, 4 to 6 December 2026. The most recent retreat; the next one's dates aren't set yet.")
     if posts:
         lines += ['', '## Blog', '', f'- [Blog]({SITE}/blog/): writing from the people behind Wildly Calm.']
         for p in posts:
